@@ -1,0 +1,47 @@
+{% comment %}
+  Chamra: engraving text field for the product page.
+  Engraving is priced through a product option called "Engraving" with the values
+  "No engraving" and "Add engraving" (the second variant costs PKR 300 more).
+  The text is sent to the cart as a line item property, so it shows in the cart,
+  checkout and order admin as "Engraving: <text>".
+
+  Accepts:
+  - product: {Object}
+  - product_form_id: {String}
+  - block: {Object}
+{% endcomment %}
+
+{%- if product.options contains 'Engraving' -%}
+  {%- assign max = block.settings.max_length | default: 12 -%}
+  {%- assign current = product.selected_or_first_available_variant.options | join: ',' -%}
+  <div
+    class="chamra-engraving{% unless current contains 'Add engraving' %} is-hidden{% endunless %}"
+    data-chamra-engraving
+    {{ block.shopify_attributes }}
+  >
+    <label class="chamra-engraving__label" for="Engraving-{{ block.id }}">
+      {{ block.settings.label | escape }}
+    </label>
+    <input
+      id="Engraving-{{ block.id }}"
+      class="field__input chamra-engraving__input"
+      type="text"
+      name="properties[Engraving]"
+      form="{{ product_form_id }}"
+      maxlength="{{ max }}"
+      placeholder="Name or initials"
+      autocomplete="off"
+      aria-describedby="EngravingHelp-{{ block.id }}"
+      {% unless current contains 'Add engraving' %}
+        disabled
+      {% endunless %}
+    >
+    <p id="EngravingHelp-{{ block.id }}" class="chamra-engraving__help">
+      Up to {{ max }} characters. Adds about 2 working days. Engraved items can only be returned if faulty.
+    </p>
+    <p class="chamra-engraving__error" role="alert" hidden>
+      Type the name or initials to engrave, or choose "No engraving".
+    </p>
+  </div>
+  <script src="{{ 'chamra-engraving.js' | asset_url }}" defer></script>
+{%- endif -%}

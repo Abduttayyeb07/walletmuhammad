@@ -1,0 +1,219 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "products": {
+      "type": "collapsible-content",
+      "settings": {
+        "caption": "",
+        "heading": "Products",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 24,
+        "padding_bottom": 12
+      },
+      "blocks": {
+        "r0": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is the leather real?",
+            "icon": "leather",
+            "row_content": "<p>Yes. Every product is made from genuine cowhide leather. Some pieces use full-grain leather, which is the top layer of the hide and the most durable. The product page says which.</p>"
+          }
+        },
+        "r1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Will the colour change over time?",
+            "icon": "question_mark",
+            "row_content": "<p>Lighter leathers darken and develop a shine as they are handled. This is normal. Dark and black leathers change less.</p>"
+          }
+        },
+        "r2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I care for my wallet or bag?",
+            "icon": "question_mark",
+            "row_content": "<p>Keep it away from long periods of direct sun and heat. Wipe off water with a dry cloth and let it air dry. Every few months, rub in a small amount of leather conditioner.</p>"
+          }
+        },
+        "r3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Why are your prices lower than other local leather brands?",
+            "icon": "question_mark",
+            "row_content": "<p>We sell only through our own website and WhatsApp, work directly with the workshop, and keep packaging simple. We aim to price about 30% below comparable local brands. Prices may change once supplier rates are confirmed.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "r0",
+        "r1",
+        "r2",
+        "r3"
+      ]
+    },
+    "engraving": {
+      "type": "collapsible-content",
+      "settings": {
+        "caption": "",
+        "heading": "Engraving",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 24,
+        "padding_bottom": 12
+      },
+      "blocks": {
+        "r0": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What can you engrave?",
+            "icon": "check_mark",
+            "row_content": "<p>Up to 12 letters, numbers or spaces, for example a name or initials. Choose \"Add engraving\" on the product page. It costs Rs. 300 per item and adds about 2 working days.</p>"
+          }
+        },
+        "r1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I return an engraved item?",
+            "icon": "return",
+            "row_content": "<p>Engraved items are made for you, so we can only accept a return if the item is faulty or the engraving is wrong.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "r0",
+        "r1"
+      ]
+    },
+    "delivery": {
+      "type": "collapsible-content",
+      "settings": {
+        "caption": "",
+        "heading": "Orders and delivery",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 24,
+        "padding_bottom": 12
+      },
+      "blocks": {
+        "r0": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How much is delivery?",
+            "icon": "truck",
+            "row_content": "<p>Rs. 250 anywhere in Pakistan, and free on orders over Rs. 5,000.</p>"
+          }
+        },
+        "r1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long will my order take?",
+            "icon": "truck",
+            "row_content": "<p>In-stock items reach Karachi, Lahore, Islamabad and Rawalpindi in 2 to 4 working days, and other cities in 4 to 6. Pre-order items ship in 10 to 14 days.</p>"
+          }
+        },
+        "r2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I pay cash on delivery?",
+            "icon": "box",
+            "row_content": "<p>Yes. Cash on delivery is available across Pakistan. We call or message you on WhatsApp to confirm your order before it ships.</p>"
+          }
+        },
+        "r3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I track my order?",
+            "icon": "box",
+            "row_content": "<p>You get an order confirmation email with a link to your order status page. When the courier collects your parcel, we add the tracking number and send it on WhatsApp too.</p>"
+          }
+        },
+        "r4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What does pre-order mean?",
+            "icon": "question_mark",
+            "row_content": "<p>The item is being made in the next batch. You order now and we ship it in 10 to 14 days. With cash on delivery you pay nothing until it arrives.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "r0",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    },
+    "returns": {
+      "type": "collapsible-content",
+      "settings": {
+        "caption": "",
+        "heading": "Returns",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 24,
+        "padding_bottom": 56
+      },
+      "blocks": {
+        "r0": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is your return policy?",
+            "icon": "return",
+            "row_content": "<p>You can return or exchange any unused, unengraved item within 7 days of delivery. Message us on WhatsApp and we arrange the pickup.</p>"
+          }
+        },
+        "r1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "When do I get my refund?",
+            "icon": "return",
+            "row_content": "<p>Within 5 working days after we receive and check the returned item, by bank transfer or mobile wallet such as JazzCash or Easypaisa.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "r0",
+        "r1"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "products",
+    "engraving",
+    "delivery",
+    "returns"
+  ]
+}

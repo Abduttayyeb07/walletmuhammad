@@ -1,0 +1,40 @@
+{% comment %}
+  Chamra steps: a numbered process (how an order reaches the customer).
+  Numbers are used because the content is a real sequence.
+{% endcomment %}
+
+<section class="chamra-steps page-width" aria-labelledby="ChamraSteps-{{ section.id }}">
+  <h2 id="ChamraSteps-{{ section.id }}" class="chamra-section-title">{{ section.settings.heading | escape }}</h2>
+  <ol class="chamra-steps__list" role="list">
+    {%- for block in section.blocks -%}
+      <li class="chamra-steps__item" {{ block.shopify_attributes }}>
+        <span class="chamra-steps__num">Step {{ forloop.index }}</span>
+        <h3>{{ block.settings.title | escape }}</h3>
+        <div class="chamra-serif">{{ block.settings.text }}</div>
+      </li>
+    {%- endfor -%}
+  </ol>
+</section>
+
+{% schema %}
+{
+  "name": "Chamra steps",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How an order reaches you" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Step title" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>What happens in this step.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Chamra steps", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}

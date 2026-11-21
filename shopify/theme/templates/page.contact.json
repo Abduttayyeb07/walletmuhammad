@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "info": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "padding_top": 56,
+        "padding_bottom": 8
+      },
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Contact us",
+            "heading_size": "h0"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We reply on WhatsApp Monday to Saturday, 10am to 7pm, usually within a few hours.</p><p><strong>WhatsApp:</strong> <a href=\"https://wa.me/923001234567\" target=\"_blank\">+92 300 1234567</a><br><strong>Email:</strong> <a href=\"mailto:hello@chamra.pk\">hello@chamra.pk</a><br><strong>Based in:</strong> Karachi, Pakistan. Online only, no walk-in shop yet.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t"
+      ]
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Send us a message",
+        "heading_size": "h2",
+        "color_scheme": "scheme-1",
+        "padding_top": 24,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "info",
+    "form"
+  ]
+}

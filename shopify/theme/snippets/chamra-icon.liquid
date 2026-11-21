@@ -1,0 +1,16 @@
+{% comment %}
+  Chamra line icons.
+  Accepts:
+  - name: {String} shield | truck | return | pen
+{% endcomment %}
+{%- case name -%}
+  {%- when 'truck' -%}
+    {%- assign d = 'M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z' -%}
+  {%- when 'return' -%}
+    {%- assign d = 'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3' -%}
+  {%- when 'pen' -%}
+    {%- assign d = 'M4 20h4L19 9l-4-4L4 16v4Z' -%}
+  {%- else -%}
+    {%- assign d = 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3Z' -%}
+{%- endcase -%}
+<svg class="chamra-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="{{ d }}"/></svg>

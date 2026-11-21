@@ -1,0 +1,142 @@
+{
+  "sections": {
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "padding_top": 56,
+        "padding_bottom": 40
+      },
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Leather you can trust, at a price that makes sense.",
+            "heading_size": "h0"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We are four students at SZABIST who kept running into the same problem. Imported wallets cost too much, cheap ones fall apart in a few months, and buying from Instagram sellers means guessing whether the leather is real.</p><p>Chamra (Urdu for leather) sells genuine leather wallets, card holders and bags straight to you. We aim to price about 30% below comparable local brands by selling only through our own store and WhatsApp, and by keeping packaging simple.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t"
+      ]
+    },
+    "steps": {
+      "type": "chamra-steps",
+      "settings": {
+        "heading": "How an order reaches you"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "We source the leather",
+            "text": "<p>We are getting quotes from leather workshops and tanneries in Pakistan. Each hide is checked for thickness, grain and colour before cutting.</p>"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "A partner workshop makes each piece",
+            "text": "<p>Cut, stitched with waxed thread and edge-finished by hand. Each batch is checked before it reaches us.</p>"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "We pack and ship from Karachi",
+            "text": "<p>Orders are confirmed on WhatsApp, packed the same or next working day and handed to a tracked courier.</p>"
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "You check it at your door",
+            "text": "<p>Pay cash on delivery. If it isn’t right, return it within 7 days and we arrange the pickup.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "honest": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-2",
+        "full_width": false,
+        "padding_top": 56,
+        "padding_bottom": 56
+      },
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "What we’re honest about",
+            "heading_size": "h1"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>This store is a student project for AF4711 (E-Commerce and MIS) at SZABIST. Online payment runs in test mode and no real money is taken.</li><li>Prices are approximate until our manufacturer confirms rates. Stock levels are planning assumptions.</li><li>We don’t show customer reviews yet, because we don’t have real customers yet. We won’t invent them.</li><li>Product photos are stand-in images from Unsplash until we photograph our own samples.</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t"
+      ]
+    },
+    "credits": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      },
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Image credits",
+            "heading_size": "h2"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>All product photos are from <a href=\"https://unsplash.com\" target=\"_blank\">Unsplash</a>, used under the <a href=\"https://unsplash.com/license\" target=\"_blank\">Unsplash License</a>. Some are cropped. They will be replaced with our own photography once samples arrive.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t"
+      ]
+    }
+  },
+  "order": [
+    "intro",
+    "steps",
+    "honest",
+    "credits"
+  ]
+}

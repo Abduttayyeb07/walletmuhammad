@@ -1,0 +1,349 @@
+/* Chamra brand layer on top of Dawn.
+   Dawn uses 1rem = 10px. Colours for each colour scheme live in config/settings_data.json;
+   this file adds typography, the saddle-stitch motif and the custom Chamra sections. */
+
+/* Fonts are self-hosted in assets/ (SIL Open Font License, from Google Fonts). Latin subset. */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('chamra-bricolage.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('chamra-newsreader.woff2') format('woff2');
+}
+
+:root {
+  --chamra-forest: #1F3A2C;
+  --chamra-forest-deep: #152A1F;
+  --chamra-paper: #FAFAF7;
+  --chamra-hide: #9A5A2E;
+  --chamra-hide-dark: #7A4421;
+  --chamra-thread: #D9AE45;
+  --chamra-ink: #1A1A17;
+  --chamra-stone: #5F5E57;
+  --chamra-line: #DEDBD2;
+  --chamra-mist: #EFEEE8;
+
+  --font-heading-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-heading-weight: 700;
+  --font-heading-style: normal;
+  --font-body-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-body-weight: 400;
+  --chamra-serif: 'Newsreader', Georgia, serif;
+}
+
+body {
+  letter-spacing: 0;
+  font-optical-sizing: auto;
+}
+
+h1, h2, h3, .h0, .h1, .h2, .h3 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline-color: var(--chamra-hide);
+}
+
+/* ---------- The motif: a dashed saddle-stitch line, like waxed thread on leather ---------- */
+.chamra-stitch {
+  border: 2px dashed var(--chamra-thread);
+}
+
+.header-wrapper {
+  background-image: repeating-linear-gradient(90deg, var(--chamra-thread) 0 9px, transparent 9px 15px);
+  background-size: 100% 2px;
+  background-repeat: no-repeat;
+  background-position: bottom;
+  border-bottom: 0 !important;
+}
+
+/* ---------- Shared bits ---------- */
+.chamra-serif,
+.product__description,
+.rte {
+  font-family: var(--chamra-serif);
+  font-size: 1.8rem;
+  line-height: 1.65;
+}
+.chamra-serif p { margin: 0; }
+
+.chamra-section-title {
+  font-size: clamp(2.8rem, 3.5vw, 3.6rem);
+  margin: 0 0 3rem;
+  max-width: 28ch;
+}
+
+.chamra-link {
+  display: inline-block;
+  margin-top: 3.2rem;
+  font-weight: 600;
+  color: var(--chamra-forest);
+  text-underline-offset: 0.4rem;
+}
+
+.chamra-icon {
+  width: 3.2rem;
+  height: 3.2rem;
+  color: var(--chamra-hide);
+}
+
+/* Prices in veg-tan, the accent colour */
+.price .price-item--regular,
+.price .price-item--sale {
+  color: var(--chamra-hide);
+  font-weight: 600;
+}
+.price--on-sale .price-item--regular {
+  color: var(--chamra-stone);
+  font-weight: 400;
+}
+
+/* Pre-order badge (added in snippets/card-product.liquid) */
+.chamra-badge-preorder {
+  background: var(--chamra-thread);
+  color: var(--chamra-ink);
+  border-color: var(--chamra-thread);
+}
+
+/* ---------- Hero ---------- */
+.chamra-hero {
+  display: grid;
+  gap: 4rem;
+  align-items: center;
+  padding-top: 3.2rem;
+  padding-bottom: 5.6rem;
+}
+@media screen and (min-width: 990px) {
+  .chamra-hero {
+    grid-template-columns: 1fr 1.05fr;
+    gap: 5.6rem;
+    padding-top: 4.8rem;
+    padding-bottom: 8rem;
+  }
+}
+.chamra-hero__title {
+  font-size: clamp(4.4rem, 6.4vw, 7.2rem);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--chamra-forest);
+  margin: 0;
+}
+.chamra-hero__lede {
+  font-family: var(--chamra-serif);
+  font-size: 2rem;
+  line-height: 1.6;
+  color: var(--chamra-stone);
+  max-width: 34em;
+  margin-top: 2.4rem;
+}
+.chamra-hero__lede p { margin: 0; }
+.chamra-hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 3.2rem;
+}
+.chamra-hero__text {
+  animation: chamra-rise 700ms cubic-bezier(.2, .8, .2, 1) both;
+}
+.chamra-hero__media { position: relative; }
+
+.chamra-frame {
+  background: var(--chamra-forest);
+  border-radius: 2.8rem;
+  padding: 1.2rem;
+}
+.chamra-frame__inner {
+  border-radius: 2rem;
+  overflow: hidden;
+}
+.chamra-frame__inner img,
+.chamra-frame__inner svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.chamra-tag {
+  position: absolute;
+  left: 3.2rem;
+  bottom: 3.2rem;
+  background: var(--chamra-paper);
+  border-radius: 1.2rem;
+  padding: 0.6rem;
+  color: var(--chamra-ink);
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(21, 42, 31, 0.25);
+  transition: transform 150ms ease;
+}
+.chamra-tag:hover { transform: translateY(-2px); }
+.chamra-tag__inner {
+  display: block;
+  border-radius: 0.8rem;
+  padding: 1rem 1.6rem;
+}
+.chamra-tag__inner > span { display: block; }
+.chamra-tag__label { font-size: 1.3rem; color: var(--chamra-stone); }
+.chamra-tag__name { font-weight: 700; }
+.chamra-tag__price { font-weight: 600; color: var(--chamra-hide); }
+
+@keyframes chamra-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Promises ---------- */
+.chamra-promises {
+  background: var(--chamra-mist);
+  padding: 6.4rem 0;
+}
+.chamra-promises__list {
+  display: grid;
+  gap: 4rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+@media screen and (min-width: 750px) {
+  .chamra-promises__list { grid-template-columns: repeat(3, 1fr); }
+}
+.chamra-promises__item h3 {
+  font-size: 1.9rem;
+  margin: 1.6rem 0 0.8rem;
+}
+.chamra-promises__item .chamra-serif { color: var(--chamra-stone); }
+
+/* ---------- Engraving band ---------- */
+.chamra-engrave__inner {
+  display: grid;
+  overflow: hidden;
+  border-radius: 2.8rem;
+  background: var(--chamra-forest);
+  color: var(--chamra-paper);
+}
+@media screen and (min-width: 990px) {
+  .chamra-engrave__inner { grid-template-columns: 1fr 1fr; }
+}
+.chamra-engrave__copy { padding: 4.8rem 3.2rem; }
+@media screen and (min-width: 750px) {
+  .chamra-engrave__copy { padding: 5.6rem; }
+}
+.chamra-engrave .chamra-section-title { color: var(--chamra-paper); margin-bottom: 1.6rem; }
+.chamra-engrave__text { color: rgba(250, 250, 247, 0.82); max-width: 32em; }
+.chamra-engrave__label {
+  display: block;
+  margin-top: 3.2rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--chamra-thread);
+}
+.chamra-engrave__input {
+  margin-top: 0.8rem;
+  width: 100%;
+  max-width: 36rem;
+  padding: 1.2rem 2rem;
+  border-radius: 99rem;
+  border: 1.5px solid rgba(250, 250, 247, 0.3);
+  background: var(--chamra-forest-deep);
+  color: var(--chamra-paper);
+  font: inherit;
+  font-size: 1.6rem;
+}
+.chamra-engrave__input::placeholder { color: rgba(250, 250, 247, 0.4); }
+.chamra-engrave__input:focus { outline: none; border-color: var(--chamra-thread); }
+.chamra-engrave__button {
+  display: flex;
+  width: fit-content;
+  margin-top: 2.4rem;
+  --color-button: 250, 250, 247;
+  --color-button-text: 31, 58, 44;
+}
+.chamra-engrave__preview {
+  display: grid;
+  place-items: center;
+  min-height: 28rem;
+  padding: 4rem;
+  background: #6E3F22;
+}
+.chamra-engrave__leather {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 38rem;
+  aspect-ratio: 11 / 9;
+  border-radius: 1.6rem;
+  background: radial-gradient(120% 90% at 30% 20%, #A9693B 0%, #7A4421 60%, #5E321A 100%);
+}
+.chamra-engrave__leather p {
+  margin: 0;
+  padding: 0 1.6rem;
+  font-family: var(--chamra-serif);
+  font-size: clamp(2.8rem, 4vw, 3.8rem);
+  text-align: center;
+  word-break: break-all;
+  color: #4A2512;
+  text-shadow: 0 1px 0 rgba(255, 220, 180, 0.35), 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Steps ---------- */
+.chamra-steps__list {
+  display: grid;
+  gap: 3.2rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+@media screen and (min-width: 750px) {
+  .chamra-steps__list { grid-template-columns: repeat(2, 1fr); }
+}
+@media screen and (min-width: 990px) {
+  .chamra-steps__list { grid-template-columns: repeat(4, 1fr); }
+}
+.chamra-steps__item {
+  border-top: 2px solid var(--chamra-forest);
+  padding-top: 1.6rem;
+}
+.chamra-steps__num {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--chamra-hide);
+}
+.chamra-steps__item h3 { font-size: 1.9rem; margin: 0.4rem 0 0.8rem; }
+.chamra-steps__item .chamra-serif { color: var(--chamra-stone); font-size: 1.7rem; }
+
+/* ---------- Engraving field on the product page ---------- */
+.chamra-engraving {
+  margin: 0.8rem 0 1.6rem;
+  padding: 1.6rem;
+  border: 1.5px solid var(--chamra-line);
+  border-radius: 1.6rem;
+  background: #fff;
+}
+.chamra-engraving.is-hidden { display: none; }
+.chamra-engraving__label { display: block; font-weight: 600; margin-bottom: 0.8rem; }
+.chamra-engraving__input {
+  width: 100%;
+  padding: 1.2rem 1.4rem;
+  border: 1.5px solid var(--chamra-line);
+  border-radius: 1rem;
+  font: inherit;
+  font-size: 1.6rem;
+}
+.chamra-engraving__input:focus { outline: none; border-color: var(--chamra-forest); }
+.chamra-engraving__help { margin: 0.8rem 0 0; font-size: 1.3rem; color: var(--chamra-stone); }
+.chamra-engraving__error { margin: 0.8rem 0 0; font-size: 1.4rem; font-weight: 600; color: #B3261E; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chamra-hero__text { animation: none; }
+  .chamra-tag { transition: none; }
+}

@@ -1,0 +1,61 @@
+{% comment %}
+  Chamra engraving band: lets visitors type a name and see it "engraved" on leather.
+{% endcomment %}
+
+<section class="chamra-engrave page-width" aria-labelledby="ChamraEngrave-{{ section.id }}">
+  <div class="chamra-engrave__inner">
+    <div class="chamra-engrave__copy">
+      <h2 id="ChamraEngrave-{{ section.id }}" class="chamra-section-title">{{ section.settings.heading | escape }}</h2>
+      <div class="chamra-serif chamra-engrave__text">{{ section.settings.text }}</div>
+      <label class="chamra-engrave__label" for="ChamraEngraveTry-{{ section.id }}">Try it, up to 12 characters</label>
+      <input
+        id="ChamraEngraveTry-{{ section.id }}"
+        class="chamra-engrave__input"
+        type="text"
+        maxlength="12"
+        placeholder="Type a name"
+        autocomplete="off"
+        data-engrave-input
+      >
+      {%- if section.settings.product != blank -%}
+        <a class="button chamra-engrave__button" href="{{ section.settings.product.url }}">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+    <div class="chamra-engrave__preview">
+      <div class="chamra-engrave__leather chamra-stitch">
+        <p aria-live="polite" data-engrave-output>{{ section.settings.sample_name | escape }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.getElementById('ChamraEngraveTry-{{ section.id }}')?.closest('.chamra-engrave');
+    if (!root) return;
+    const input = root.querySelector('[data-engrave-input]');
+    const output = root.querySelector('[data-engrave-output]');
+    const sample = {{ section.settings.sample_name | json }};
+    input.addEventListener('input', () => {
+      output.textContent = input.value.trim() || sample;
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Chamra engraving",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Put a name on it." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Add a name or initials to any wallet, card holder or key fob for Rs. 300. It makes a good Eid, birthday or graduation gift, and adds about 2 working days.</p>" },
+    { "type": "text", "id": "sample_name", "label": "Sample name", "default": "Ayesha" },
+    { "type": "product", "id": "product", "label": "Product to link to" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Engrave a Dutch Wallet" }
+  ],
+  "presets": [{ "name": "Chamra engraving" }]
+}
+{% endschema %}

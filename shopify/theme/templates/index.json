@@ -1,0 +1,205 @@
+{
+  "sections": {
+    "hero": {
+      "type": "chamra-hero",
+      "settings": {
+        "heading": "Genuine leather wallets, priced fairly.",
+        "text": "<p>Real cowhide, stitched with waxed thread and delivered anywhere in Pakistan. Pay cash on delivery, and return it within 7 days if it isn’t right.</p>",
+        "button_label_1": "Shop wallets",
+        "button_link_1": "shopify://collections/wallets",
+        "button_label_2": "See everything",
+        "button_link_2": "shopify://collections/all",
+        "product": "dutch-wallet",
+        "tag_label": "The one we started with"
+      }
+    },
+    "picks": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Our picks to start with",
+        "heading_size": "h1",
+        "collection": "our-picks",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "show_view_all": true,
+        "view_all_style": "link",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "full_width": false,
+        "enable_desktop_slider": false,
+        "show_description": false,
+        "description_style": "body",
+        "padding_top": 12,
+        "padding_bottom": 64
+      }
+    },
+    "promises": {
+      "type": "chamra-promises",
+      "settings": {
+        "heading": "Buying leather online shouldn’t feel like a gamble.",
+        "link_label": "Read the full refund policy",
+        "link": "/policies/refund-policy"
+      },
+      "blocks": {
+        "p1": {
+          "type": "promise",
+          "settings": {
+            "icon": "shield",
+            "title": "Genuine leather, described honestly",
+            "text": "<p>Every listing says what leather it is, how it is made and what size it is. No PU sold as real leather.</p>"
+          }
+        },
+        "p2": {
+          "type": "promise",
+          "settings": {
+            "icon": "truck",
+            "title": "Cash on delivery, tracked",
+            "text": "<p>Rs. 250 anywhere in Pakistan, free over Rs. 5,000. You get a courier tracking number on WhatsApp.</p>"
+          }
+        },
+        "p3": {
+          "type": "promise",
+          "settings": {
+            "icon": "return",
+            "title": "7-day returns",
+            "text": "<p>Not happy with it? Send it back unused within a week and we refund or exchange it. We arrange the pickup.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    "categories": {
+      "type": "collection-list",
+      "settings": {
+        "title": "Shop by what you carry",
+        "heading_size": "h1",
+        "image_ratio": "adapt",
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "show_view_all": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 64,
+        "padding_bottom": 40
+      },
+      "blocks": {
+        "c1": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "wallets"
+          }
+        },
+        "c2": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "card-holders"
+          }
+        },
+        "c3": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "bags"
+          }
+        },
+        "c4": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "accessories"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    "engraving": {
+      "type": "chamra-engraving-band",
+      "settings": {
+        "heading": "Put a name on it.",
+        "text": "<p>Add a name or initials to any wallet, card holder or key fob for Rs. 300. It makes a good Eid, birthday or graduation gift, and adds about 2 working days.</p>",
+        "sample_name": "Ayesha",
+        "product": "dutch-wallet",
+        "button_label": "Engrave a Dutch Wallet"
+      }
+    },
+    "faq": {
+      "type": "collapsible-content",
+      "settings": {
+        "caption": "",
+        "heading": "Before you order",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "layout": "none",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 64,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "q1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is the leather real?",
+            "icon": "leather",
+            "row_content": "<p>Yes. Every product is made from genuine cowhide leather. Some pieces use full-grain leather, the top layer of the hide and the most durable. Each product page says which.</p>"
+          }
+        },
+        "q2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How much is delivery?",
+            "icon": "truck",
+            "row_content": "<p>Rs. 250 anywhere in Pakistan, and free on orders over Rs. 5,000.</p>"
+          }
+        },
+        "q3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I pay cash on delivery?",
+            "icon": "box",
+            "row_content": "<p>Yes. We call or message you on WhatsApp to confirm your order before it ships.</p>"
+          }
+        },
+        "q4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is your return policy?",
+            "icon": "return",
+            "row_content": "<p>Return or exchange any unused, unengraved item within 7 days of delivery. Message us on WhatsApp and we arrange the pickup.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "picks",
+    "promises",
+    "categories",
+    "engraving",
+    "faq"
+  ]
+}
