@@ -57,7 +57,7 @@ export default function CartDrawer() {
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
             <p className="text-lg font-semibold">Your cart is empty.</p>
             <p className="font-serif text-stone">Start with the Dutch Wallet, or browse everything.</p>
-            <Link to="/shop" className="btn btn-primary">Browse the shop</Link>
+            <Link to="/shop" onClick={closeDrawer} className="btn btn-primary">Browse the shop</Link>
           </div>
         ) : (
           <>
@@ -76,8 +76,9 @@ export default function CartDrawer() {
               </div>
               <p className="mt-1 text-sm text-stone">Delivery is calculated at checkout. Cash on delivery available.</p>
               <div className="mt-4 grid grid-cols-2 gap-3">
-                <Link to="/cart" className="btn btn-outline">View cart</Link>
-                <Link to="/checkout" className="btn btn-primary">Checkout</Link>
+                {/* Close explicitly: if you're already on this page, the route doesn't change. */}
+                <Link to="/cart" onClick={closeDrawer} className="btn btn-outline">View cart</Link>
+                <Link to="/checkout" onClick={closeDrawer} className="btn btn-primary">Checkout</Link>
               </div>
             </div>
           </>
