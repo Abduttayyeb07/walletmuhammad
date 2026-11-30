@@ -7,7 +7,7 @@ import FreeDeliveryMeter from '../components/cart/FreeDeliveryMeter'
 import { useCart } from '../context/CartContext'
 
 export default function Cart() {
-  const { lines, totals } = useCart()
+  const { lines, totals, ready } = useCart()
 
   return (
     <>
@@ -15,7 +15,9 @@ export default function Cart() {
       <PageHeader title="Your cart" />
 
       <div className="container-page">
-        {lines.length === 0 ? (
+        {!ready ? (
+          <div className="min-h-[50vh]" aria-busy="true" />
+        ) : lines.length === 0 ? (
           <div className="rounded-2xl bg-mist p-10 text-center">
             <p className="text-lg font-semibold">Your cart is empty.</p>
             <p className="mt-1 font-serif text-stone">Add a wallet, card holder or bag to get started.</p>

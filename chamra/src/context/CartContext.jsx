@@ -24,6 +24,8 @@ function reducer(lines, action) {
       return lines.filter((l) => l.key !== action.key)
     case 'clear':
       return []
+    case 'load':
+      return action.lines
     default:
       return lines
   }
@@ -43,23 +45,33 @@ function loadCart() {
 }
 
 export function CartProvider({ children }) {
-  const [lines, dispatch] = useReducer(reducer, undefined, loadCart)
+  // Start empty so the first render matches the prebuilt HTML, then restore the
+  // saved cart straight after the page loads. `ready` tells pages when that's done.
+  const [lines, dispatch] = useReducer(reducer, [])
+  const [ready, setReady] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [lastAdded, setLastAdded] = useState(null)
   const openDrawer = useCallback(() => setDrawerOpen(true), [])
   const closeDrawer = useCallback(() => setDrawerOpen(false), [])
 
   useEffect(() => {
+    dispatch({ type: 'load', lines: loadCart() })
+    setReady(true)
+  }, [])
+
+  useEffect(() => {
+    if (!ready) return // don't overwrite the saved cart before it has been read
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(lines))
     } catch {
       // Cart still works for this visit if storage is blocked.
     }
-  }, [lines])
+  }, [lines, ready])
 
   const value = useMemo(
     () => ({
       lines,
+      ready,
       totals: cartTotals(lines),
       drawerOpen,
       lastAdded,
@@ -74,7 +86,7 @@ export function CartProvider({ children }) {
       removeItem: (key) => dispatch({ type: 'remove', key }),
       clearCart: () => dispatch({ type: 'clear' }),
     }),
-    [lines, drawerOpen, lastAdded, openDrawer, closeDrawer],
+    [lines, ready, drawerOpen, lastAdded, openDrawer, closeDrawer],
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

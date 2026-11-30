@@ -68,12 +68,21 @@ Add an entry to `src/data/products.js`, put the original photo in `images-src/` 
 
 ## Speed
 
-- **Images:** `npm run images` turns each photo in `images-src/` into AVIF and WebP files at three sizes, plus square crops for product cards. The `<Img>` component (`src/components/ui/Img.jsx`) lets each browser download only the size and format it needs, and photos below the fold load only when scrolled to. If a square crop cuts off a product, set its crop in the `CROP` list in `scripts/optimize-images.mjs`.
-- **Fonts:** served from `public/fonts/`, not Google Fonts.
-- **Code:** each page except the homepage is a separate file loaded on demand; the shop and product pages are fetched in the background once the homepage is idle.
+- **Prebuilt pages:** `npm run build` also renders the home, shop, product, About, FAQ, contact, tracking and policy pages to finished HTML (`src/entry-server.jsx` + `scripts/prerender.mjs`), with the stylesheet inline. Visitors see the page before any JavaScript loads; React then attaches to it. Cart, checkout and order pages depend on the visitor's cart, so they use `dist/app.html` and render in the browser.
+- **Images:** `npm run images` turns each photo in `images-src/` into AVIF and WebP at three sizes, plus square crops for product cards. The `<Img>` component (`src/components/ui/Img.jsx`) lets each browser download only the size and format it needs; photos below the fold load when scrolled to. If a square crop cuts off a product, set it in `CROP` in `scripts/optimize-images.mjs`.
+- **Fonts:** self-hosted in `public/fonts/` and trimmed to the characters and weights the site uses (`python scripts/subset-fonts.py`, originals in `fonts-src/`).
+- **Code:** each page except the homepage is its own file, loaded on demand; the shop and product pages are fetched in the background once the homepage is idle.
 - **Caching:** `vercel.json` lets browsers keep code and fonts for a year and photos for 30 days.
 
-Lighthouse (mobile, homepage): performance score 73 → 91, main image shown in 3.0 s instead of 5.8 s, page weight 1,568 KB → 381 KB.
+Lighthouse, mobile (simulated slow 4G):
+
+| Page | Score | First paint | Main image | Page weight |
+|---|---|---|---|---|
+| Home, original | 73 | 2.9 s | 5.8 s | 1,568 KB |
+| Home, now | 97 | 0.7 s | 2.5 s | 254 KB |
+| Shop | 96 | 0.7 s | 2.7 s | 270 KB |
+| Product | 98 | 0.7 s | 2.4 s | 215 KB |
+| About | 100 | 0.7 s | 1.1 s | 223 KB |
 
 ## Tech
 

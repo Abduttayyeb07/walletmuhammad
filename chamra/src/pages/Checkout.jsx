@@ -25,7 +25,7 @@ function validate(f) {
 }
 
 export default function Checkout() {
-  const { lines, totals, clearCart } = useCart()
+  const { lines, totals, clearCart, ready } = useCart()
   const navigate = useNavigate()
   const [form, setForm] = useState(empty)
   const [errors, setErrors] = useState({})
@@ -37,6 +37,9 @@ export default function Checkout() {
     setForm((f) => ({ ...f, [key]: value }))
     if (errors[key]) setErrors((er) => ({ ...er, [key]: undefined }))
   }
+
+  // Wait until the saved cart has been restored before deciding it's empty.
+  if (!ready) return <div className="min-h-dvh" aria-busy="true" />
 
   if (lines.length === 0 && !submitting) {
     return (

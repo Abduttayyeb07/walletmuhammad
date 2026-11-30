@@ -18,3 +18,4 @@ desktop.ini
 .vscode/
 .idea/
 *.log
+dist-ssr
