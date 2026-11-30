@@ -9,6 +9,7 @@ import { getProduct } from '../data/products'
 import { formatDate, formatPrice } from '../utils/format'
 import { deliveryEstimate, linePrice } from '../utils/pricing'
 import { newOrderId, normalisePhone, saveOrder } from '../utils/orders'
+import Img from '../components/ui/Img'
 
 const empty = { name: '', phone: '', email: '', city: '', address: '', notes: '', payment: 'cod', agree: false }
 
@@ -171,7 +172,7 @@ export default function Checkout() {
                 const p = getProduct(l.productId)
                 return (
                   <li key={l.key} className="flex items-center gap-3 text-sm">
-                    <img src={p.image} alt="" className="size-12 rounded-lg object-cover" />
+                    <Img src={p.image} alt="" square sizes="48px" className="size-12 rounded-lg object-cover" />
                     <span className="flex-1">
                       <span className="block font-medium">{p.name} × {l.qty}</span>
                       {l.engraving && <span className="block text-stone">Engraved “{l.engraving}”</span>}

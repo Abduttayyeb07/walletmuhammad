@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import DemoBanner from './DemoBanner'
 import Header from './Header'
@@ -21,7 +21,10 @@ export default function Layout() {
       <DemoBanner />
       <Header />
       <main id="main" className="flex-1">
-        <Outlet />
+        {/* Pages load on demand; this keeps the space while one downloads. */}
+        <Suspense fallback={<div className="min-h-dvh" aria-busy="true" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <CartDrawer />

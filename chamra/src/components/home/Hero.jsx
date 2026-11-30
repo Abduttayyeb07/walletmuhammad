@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { getProduct } from '../../data/products'
 import { site } from '../../config/site'
 import { formatPrice } from '../../utils/format'
+import Img from '../ui/Img'
 
 export default function Hero() {
   const hero = getProduct('dutch-wallet')
@@ -25,12 +26,13 @@ export default function Hero() {
       <div className="relative">
         <div className="rounded-[1.75rem] bg-forest p-2.5 sm:p-3">
           <div className="stitch overflow-hidden rounded-[1.25rem]">
-            <img
+            <Img
               src={hero.image}
               alt={hero.alt}
-              width="1200"
-              height="1500"
-              fetchPriority="high"
+              priority
+              width={1200}
+              height={1500}
+              sizes="(min-width: 1024px) 600px, calc(100vw - 32px)"
               className="aspect-[4/5] w-full object-cover sm:aspect-[5/5] lg:aspect-[4/5]"
             />
           </div>

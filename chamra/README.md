@@ -51,7 +51,7 @@ src/
 
 ## Adding or changing a product
 
-Add an entry to `src/data/products.js` and put the photo in `public/images/`. `status` is `in-stock`, `pre-order` or `sold-out`. Set `engravable: true` to show the engraving option.
+Add an entry to `src/data/products.js`, put the original photo in `images-src/` (for example `images-src/new-wallet.jpg`, with `image: '/images/new-wallet.jpg'` in the product), then run `npm run images`. `status` is `in-stock`, `pre-order` or `sold-out`. Set `engravable: true` to show the engraving option.
 
 ## How the rubric is covered
 
@@ -65,6 +65,15 @@ Add an entry to `src/data/products.js` and put the photo in `public/images/`. `s
 | Honest claims, responsible assets | Demo banner, About page "What we're honest about", image credits |
 | Accessibility | Skip link, labelled fields, keyboard-friendly drawer (Esc closes it), visible focus, reduced-motion support |
 | Mobile | Responsive layout down to 360px |
+
+## Speed
+
+- **Images:** `npm run images` turns each photo in `images-src/` into AVIF and WebP files at three sizes, plus square crops for product cards. The `<Img>` component (`src/components/ui/Img.jsx`) lets each browser download only the size and format it needs, and photos below the fold load only when scrolled to. If a square crop cuts off a product, set its crop in the `CROP` list in `scripts/optimize-images.mjs`.
+- **Fonts:** served from `public/fonts/`, not Google Fonts.
+- **Code:** each page except the homepage is a separate file loaded on demand; the shop and product pages are fetched in the background once the homepage is idle.
+- **Caching:** `vercel.json` lets browsers keep code and fonts for a year and photos for 30 days.
+
+Lighthouse (mobile, homepage): performance score 73 → 91, main image shown in 3.0 s instead of 5.8 s, page weight 1,568 KB → 381 KB.
 
 ## Tech
 

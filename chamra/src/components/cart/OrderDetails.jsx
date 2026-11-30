@@ -1,5 +1,6 @@
 import OrderTimeline from './OrderTimeline'
 import { formatPrice } from '../../utils/format'
+import Img from '../ui/Img'
 
 export default function OrderDetails({ order }) {
   return (
@@ -14,7 +15,7 @@ export default function OrderDetails({ order }) {
         <ul className="mt-4 space-y-3">
           {order.items.map((it) => (
             <li key={`${it.productId}-${it.engraving}`} className="flex items-center gap-3 text-sm">
-              <img src={it.image} alt="" className="size-12 rounded-lg object-cover" />
+              <Img src={it.image} alt="" square sizes="48px" className="size-12 rounded-lg object-cover" />
               <span className="flex-1">
                 <span className="block font-medium">{it.name} × {it.qty}</span>
                 <span className="block text-stone">{it.sku}{it.engraving && `, engraved “${it.engraving}”`}</span>

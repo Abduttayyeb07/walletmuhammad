@@ -5,6 +5,7 @@ import { useCart } from '../../context/CartContext'
 import { formatPrice } from '../../utils/format'
 import { linePrice } from '../../utils/pricing'
 import { site } from '../../config/site'
+import Img from '../ui/Img'
 
 export default function CartLine({ line, onNavigate }) {
   const { setQty, removeItem } = useCart()
@@ -14,7 +15,7 @@ export default function CartLine({ line, onNavigate }) {
   return (
     <li className="flex gap-4 py-5">
       <Link to={`/product/${product.id}`} onClick={onNavigate} className="shrink-0">
-        <img src={product.image} alt={product.alt} className="size-20 rounded-xl object-cover sm:size-24" />
+        <Img src={product.image} alt={product.alt} square sizes="96px" className="size-20 rounded-xl object-cover sm:size-24" />
       </Link>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-3">

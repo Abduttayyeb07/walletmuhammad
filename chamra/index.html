@@ -6,9 +6,11 @@
     <meta name="description" content="Chamra sells genuine leather wallets, card holders and bags in Pakistan at fair prices, with cash on delivery, tracked shipping and 7-day returns." />
     <meta name="theme-color" content="#1F3A2C" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Start loading the homepage hero photo before the app's JavaScript runs. -->
+    <link rel="preload" as="image" type="image/avif" href="/images/dutch-wallet-800.avif"
+      imagesrcset="/images/dutch-wallet-480.avif 480w, /images/dutch-wallet-800.avif 800w, /images/dutch-wallet-1200.avif 1200w"
+      imagesizes="(min-width: 1024px) 600px, calc(100vw - 32px)" fetchpriority="high" />
     <title>Chamra | Genuine leather wallets, card holders and bags</title>
   </head>
   <body>

@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import Price from './Price'
 import StockBadge from './StockBadge'
 import { useCart } from '../../context/CartContext'
+import Img from '../ui/Img'
 
 export default function ProductCard({ product }) {
   const { addItem } = useCart()
@@ -10,12 +11,11 @@ export default function ProductCard({ product }) {
   return (
     <article className="group flex flex-col">
       <Link to={`/product/${product.id}`} className="relative block overflow-hidden rounded-2xl bg-mist">
-        <img
+        <Img
           src={product.image}
           alt={product.alt}
-          loading="lazy"
-          width="600"
-          height="600"
+          square
+          sizes="(min-width: 1024px) 290px, calc(50vw - 24px)"
           className={`aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${soldOut ? 'opacity-60 grayscale-[40%]' : ''}`}
         />
         {product.status !== 'in-stock' && <StockBadge status={product.status} className="absolute top-3 left-3" />}

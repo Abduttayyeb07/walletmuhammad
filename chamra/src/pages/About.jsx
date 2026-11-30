@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router'
 import Seo from '../components/ui/Seo'
 import { imageCredits } from '../data/credits'
 import { site } from '../config/site'
+import Img from '../components/ui/Img'
 
 const steps = [
   { title: 'We source the leather', text: 'We are getting quotes from leather workshops and tanneries in Pakistan. Each hide is checked for thickness, grain and colour before cutting.' },
@@ -36,7 +37,7 @@ export default function About() {
             </p>
           </div>
         </div>
-        <img src="/images/workshop.jpg" alt="A leather card holder on a workbench beside a hammer, stitching chisel, knife and a spool of thread" className="aspect-[4/3] w-full rounded-[1.5rem] object-cover" />
+        <Img src="workshop" sizes="(min-width: 1024px) 600px, 100vw" alt="A leather card holder on a workbench beside a hammer, stitching chisel, knife and a spool of thread" className="aspect-[4/3] w-full rounded-[1.5rem] object-cover" />
       </section>
 
       <section aria-labelledby="how-title" className="container-page mt-20">

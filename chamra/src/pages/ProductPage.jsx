@@ -13,6 +13,7 @@ import { productFaqs } from '../data/faqs'
 import { useCart } from '../context/CartContext'
 import { site } from '../config/site'
 import { formatPrice } from '../utils/format'
+import Img from '../components/ui/Img'
 
 export default function ProductPage() {
   const { id } = useParams()
@@ -66,7 +67,7 @@ function ProductView({ product }) {
       <div className="container-page grid gap-10 pt-6 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="relative overflow-hidden rounded-[1.5rem] bg-mist">
-            <img src={product.image} alt={product.alt} width="1200" height="1200" className={`aspect-square w-full object-cover ${soldOut ? 'opacity-70' : ''}`} />
+            <Img src={product.image} alt={product.alt} square priority sizes="(min-width: 1024px) 620px, 100vw" className={`aspect-square w-full object-cover ${soldOut ? 'opacity-70' : ''}`} />
             <StockBadge status={product.status} className="absolute top-4 left-4" />
           </div>
         </div>
