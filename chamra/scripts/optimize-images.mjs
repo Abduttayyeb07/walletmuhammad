@@ -1,10 +1,11 @@
 // Turns each photo in images-src/ into small, fast, responsive versions in public/images/.
 // Run with: npm run images  (only needed when you add or change a photo)
 //
-// For every photo it makes two sets, each in AVIF and WebP plus a JPEG fallback:
+// For every photo it makes two sets in WebP, plus a JPEG fallback:
 //   name-sq-320/640/960   square crops, used for product cards, product pages and thumbnails
 //   name-480/800/1200     original shape, used for the hero, category tiles and About page
 // The <Img> component (src/components/ui/Img.jsx) picks the right file for each screen.
+// (No AVIF: phones, especially iPhones, unpack it slowly, which made photos blink.)
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -34,8 +35,7 @@ for (const file of files) {
   const position = CROP[name] || sharp.strategy.attention
   const jobs = []
   const make = (pipeline, base) => {
-    jobs.push(pipeline.clone().avif({ quality: 50, effort: 6 }).toFile(`${OUT}/${base}.avif`))
-    jobs.push(pipeline.clone().webp({ quality: 72 }).toFile(`${OUT}/${base}.webp`))
+    jobs.push(pipeline.clone().webp({ quality: 72, effort: 6 }).toFile(`${OUT}/${base}.webp`))
   }
 
   for (const w of SQUARE) {
