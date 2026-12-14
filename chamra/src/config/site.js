@@ -1,24 +1,38 @@
 // Business settings in one place. Change values here and the whole site updates.
-// TEAM: replace the contact details and social links below with your real ones before submitting.
+// Delivery fee, free-delivery limit, engraving price and product prices are also checked
+// by the database: after changing them, open /admin and press "Update prices".
 
 export const site = {
   name: 'Chamra',
   legalName: 'Chamra Leather Co.',
-  tagline: 'Genuine leather, fairly priced.',
+  tagline: '100% real leather, made by hand.',
   currency: 'PKR',
 
   contact: {
-    whatsapp: '+92 300 1234567', // TEAM: your real WhatsApp business number
-    whatsappLink: 'https://wa.me/923001234567',
-    email: 'hello@chamra.pk', // TEAM: your real support inbox
+    whatsapp: '+92 330 6182197',
+    whatsappLink: 'https://wa.me/923306182197',
+    email: 'hideandstitch259@gmail.com',
     hours: 'Monday to Saturday, 10am to 7pm',
     city: 'Karachi, Pakistan',
   },
 
   social: {
-    instagram: 'https://www.instagram.com/chamra.pk', // TEAM: your real handle
-    facebook: 'https://www.facebook.com/chamra.pk',
-    tiktok: 'https://www.tiktok.com/@chamra.pk',
+    instagram: 'https://www.instagram.com/hide_n_stitch',
+    instagramHandle: '@hide_n_stitch',
+  },
+
+  // Accounts customers send money to. Double-check every digit before changing these.
+  // accountTitle is the name the customer's app shows for the account; it's hidden while empty.
+  payments: {
+    easypaisa: { name: 'Easypaisa', number: '0331 2767450', accountTitle: '' },
+    sadapay: { name: 'SadaPay', number: '0330 6182197', accountTitle: '' },
+  },
+
+  // Supabase project for orders. This key is meant to be public: it can only place an
+  // order, look one up by order number + phone, and upload a payment screenshot.
+  backend: {
+    url: 'https://afgbsibtrelrsmkfjiok.supabase.co',
+    publicKey: 'sb_publishable_nq0DYSCZ0rnBW0TJjgtodg_bO09wsvJ',
   },
 
   delivery: {

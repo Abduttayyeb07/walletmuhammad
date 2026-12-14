@@ -6,13 +6,13 @@ import { formatPrice } from '../../utils/format'
 const promises = [
   {
     icon: 'shield',
-    title: 'Genuine leather, described honestly',
-    text: 'Every listing says what leather it is, how it is made and what size it is. No “PU” sold as real leather.',
+    title: '100% leather, 100% handmade',
+    text: 'Every piece is cut, stitched and finished by hand from real leather. We never use rexine or PU.',
   },
   {
     icon: 'truck',
-    title: 'Cash on delivery, tracked',
-    text: `${formatPrice(site.delivery.fee)} anywhere in Pakistan, free over ${formatPrice(site.delivery.freeOver)}. You get a tracking number on WhatsApp.`,
+    title: 'Pay your way, tracked delivery',
+    text: `Cash on delivery, Easypaisa or SadaPay. Delivery is ${formatPrice(site.delivery.fee)} anywhere in Pakistan and free over ${formatPrice(site.delivery.freeOver)}.`,
   },
   {
     icon: 'return',

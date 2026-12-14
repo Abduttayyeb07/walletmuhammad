@@ -35,7 +35,7 @@ export default function Contact() {
           <a href={site.contact.whatsappLink} target="_blank" rel="noreferrer" className="flex items-start gap-4 rounded-2xl bg-forest p-5 text-paper hover:bg-forest-deep">
             <Icon name="chat" className="size-7 shrink-0 text-thread" />
             <span>
-              <span className="block font-semibold">WhatsApp</span>
+              <span className="block font-semibold">WhatsApp helpline</span>
               <span className="block text-paper/80">{site.contact.whatsapp}</span>
               <span className="mt-1 block text-sm text-paper/70">Fastest for orders and returns</span>
             </span>
@@ -43,13 +43,11 @@ export default function Contact() {
           <dl className="space-y-4 text-[0.9375rem]">
             <div><dt className="font-semibold">Email</dt><dd><a className="text-forest underline underline-offset-4" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></dd></div>
             <div><dt className="font-semibold">Hours</dt><dd>{site.contact.hours}</dd></div>
-            <div><dt className="font-semibold">Based in</dt><dd>{site.contact.city}. Online only, no walk-in shop yet.</dd></div>
+            <div><dt className="font-semibold">Based in</dt><dd>{site.contact.city}. We sell online only.</dd></div>
             <div>
-              <dt className="font-semibold">Social</dt>
-              <dd className="flex gap-4">
-                <a className="text-forest underline underline-offset-4" href={site.social.instagram} target="_blank" rel="noreferrer">Instagram</a>
-                <a className="text-forest underline underline-offset-4" href={site.social.facebook} target="_blank" rel="noreferrer">Facebook</a>
-                <a className="text-forest underline underline-offset-4" href={site.social.tiktok} target="_blank" rel="noreferrer">TikTok</a>
+              <dt className="font-semibold">Instagram</dt>
+              <dd>
+                <a className="text-forest underline underline-offset-4" href={site.social.instagram} target="_blank" rel="noreferrer">{site.social.instagramHandle}</a>
               </dd>
             </div>
           </dl>

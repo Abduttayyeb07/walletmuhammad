@@ -1,6 +1,6 @@
-# Chamra: online leather goods store (AF4711 Milestone 2)
+# Chamra: online leather goods store
 
-React storefront for the leather wallets business from the Milestone 1 blueprint. It has 16 products, a working cart, engraving, a simulated checkout (cash on delivery or test payment), order confirmation and order tracking.
+React storefront with 16 products, a cart, engraving, checkout (cash on delivery, Easypaisa or SadaPay), payment screenshots, order tracking, and a private admin page. Orders are stored in Supabase.
 
 ## Run it
 
@@ -16,13 +16,17 @@ npm run build    # production build in dist/
 
 **Netlify:** drag the `dist/` folder onto app.netlify.com/drop, or connect the repo with build command `npm run build` and publish directory `dist`. `public/_redirects` handles routing.
 
-## Before you submit
+## Orders and payments
 
-Edit `src/config/site.js`:
-- WhatsApp number and link, support email
-- Instagram, Facebook and TikTok links (the course requires real social handles)
+1. The customer places an order. The database works out the price itself and refuses an order whose total doesn't match.
+2. For Easypaisa or SadaPay, the order page shows the account number and exact amount, and the customer uploads a screenshot.
+3. The team signs in at `/admin`, checks in the Easypaisa/SadaPay app that the money arrived, and confirms or rejects the payment. The customer sees the result on their order page or Track order.
 
-Everything else (delivery fee, free-delivery threshold, engraving price, return days) is also set in that file.
+**Admin login:** in the Supabase dashboard, open the `chamra-store` project, go to Authentication > Users > Add user, and create a user with an email listed in `private.admin_emails` (currently `hideandstitch259@gmail.com`). To allow another email, run `insert into private.admin_emails values ('name@example.com');` (lowercase) in the SQL editor, then add that user.
+
+**After changing a price, stock status, delivery fee or product:** deploy the site, then open `/admin` and press **Update prices**. Until then the database refuses orders at the new price.
+
+Contact details, account numbers and fees are in `src/config/site.js`. The database setup is in `supabase/migrations/`.
 
 ## Folder structure
 
@@ -37,16 +41,17 @@ src/
   context/CartContext.jsx cart state (useReducer), saved in localStorage
   utils/
     pricing.js            line totals, delivery fee, delivery estimate
-    orders.js             simulated order storage and lookup
+    api.js                places orders, tracks them, uploads payment screenshots
+    orders.js             remembers order numbers in this browser
     format.js             PKR and date formatting
   components/
-    layout/               Layout, Header, Footer, DemoBanner
+    layout/               Layout, Header, Footer, AnnouncementBar
     product/              ProductCard, ProductGrid, Price, StockBadge, QuantityPicker
-    cart/                 CartDrawer, CartLine, OrderSummary, FreeDeliveryMeter, OrderTimeline, OrderDetails
+    cart/                 CartDrawer, CartLine, OrderSummary, FreeDeliveryMeter, OrderTimeline, OrderDetails, PaymentPanel
     home/                 Hero, CategoryStrip, Promises, EngravingBand
     ui/                   Seo, Logo, Icon, Accordion, Field, PageHeader
   pages/                  Home, Shop, ProductPage, Cart, Checkout, OrderConfirmation,
-                          TrackOrder, About, Faq, Contact, Policy, NotFound
+                          TrackOrder, About, Faq, Contact, Policy, Admin, NotFound
 ```
 
 ## Adding or changing a product
@@ -59,10 +64,10 @@ Add an entry to `src/data/products.js`, put the original photo in `images-src/` 
 |---|---|
 | 10+ listings with images, price, availability, FAQs | `/shop`, `/product/:id` (16 products) |
 | Working conversion path | Add to cart, then cart drawer, `/checkout`, `/order/:id`, `/track` |
-| Simulated payment, no real card data | Checkout offers COD or test payment and asks for no card fields |
+| Payment, no card data | COD, or Easypaisa/SadaPay transfer with a screenshot checked by the team; no card fields |
 | Contact, delivery, returns, cancellation terms | `/contact`, `/policies/*`, footer |
 | SEO | Per-page `<title>` and meta description, headings, alt text on every image |
-| Honest claims, responsible assets | Demo banner, About page "What we're honest about", image credits |
+| Honest claims, responsible assets | Terms of sale, image credits on the About page |
 | Accessibility | Skip link, labelled fields, keyboard-friendly drawer (Esc closes it), visible focus, reduced-motion support |
 | Mobile | Responsive layout down to 360px |
 
@@ -86,4 +91,4 @@ Lighthouse, mobile (simulated slow 4G):
 
 ## Tech
 
-React 19, React Router 7, Vite, Tailwind CSS 4. No backend: cart and demo orders are stored in the browser's localStorage.
+React 19, React Router 7, Vite, Tailwind CSS 4. Orders, payment screenshots and admin sign-in use Supabase; the cart is stored in the browser.

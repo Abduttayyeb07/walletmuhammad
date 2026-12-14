@@ -33,12 +33,10 @@ export default function Footer() {
         <div className="max-w-xs">
           <Logo light />
           <p className="mt-4 font-serif text-[1.0625rem] leading-relaxed text-paper/80">
-            Genuine leather wallets, card holders and bags, sold directly to you across Pakistan.
+            Wallets, card holders and bags in 100% real leather, made by hand and delivered across Pakistan.
           </p>
           <ul className="mt-5 flex gap-4 text-sm font-medium">
-            <li><a className="underline-offset-4 hover:underline" href={site.social.instagram} target="_blank" rel="noreferrer">Instagram</a></li>
-            <li><a className="underline-offset-4 hover:underline" href={site.social.facebook} target="_blank" rel="noreferrer">Facebook</a></li>
-            <li><a className="underline-offset-4 hover:underline" href={site.social.tiktok} target="_blank" rel="noreferrer">TikTok</a></li>
+            <li><a className="underline-offset-4 hover:underline" href={site.social.instagram} target="_blank" rel="noreferrer">Instagram {site.social.instagramHandle}</a></li>
           </ul>
         </div>
 
@@ -56,14 +54,14 @@ export default function Footer() {
 
         <Column title="Talk to us">
           <li><a className="hover:text-paper" href={site.contact.whatsappLink} target="_blank" rel="noreferrer">WhatsApp {site.contact.whatsapp}</a></li>
-          <li><a className="hover:text-paper" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
+          <li className="break-words"><a className="hover:text-paper" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
           <li>{site.contact.hours}</li>
         </Column>
       </div>
 
       <div className="border-t border-paper/15">
         <div className="container-page flex flex-col gap-3 py-5 text-sm text-paper/70 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.legalName}. A student project for AF4711, SZABIST.</p>
+          <p>© {new Date().getFullYear()} {site.legalName.replace(/\.$/, '')}. All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
             {legal.map((l) => (
               <li key={l.to}><Link className="hover:text-paper" to={l.to}>{l.label}</Link></li>

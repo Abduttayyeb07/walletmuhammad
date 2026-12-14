@@ -1,6 +1,7 @@
 import OrderTimeline from './OrderTimeline'
 import { formatPrice } from '../../utils/format'
 import Img from '../ui/Img'
+import { site } from '../../config/site'
 
 export default function OrderDetails({ order }) {
   return (
@@ -30,7 +31,7 @@ export default function OrderDetails({ order }) {
           <div className="flex justify-between text-lg font-bold"><dt>Total</dt><dd>{formatPrice(order.totals.total)}</dd></div>
         </dl>
         <dl className="mt-4 space-y-1 border-t border-line pt-4 text-sm">
-          <div><dt className="inline font-semibold">Payment: </dt><dd className="inline">{order.payment}</dd></div>
+          <div><dt className="inline font-semibold">Payment: </dt><dd className="inline">{order.paymentMethod === 'cod' ? 'Cash on delivery' : site.payments[order.paymentMethod].name}</dd></div>
           <div><dt className="inline font-semibold">Deliver to: </dt><dd className="inline">{order.customer.name}, {order.customer.address}, {order.customer.city}</dd></div>
         </dl>
       </section>

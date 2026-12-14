@@ -135,7 +135,7 @@ function ProductView({ product }) {
           <ul className="mt-6 grid gap-3 text-sm sm:grid-cols-3">
             <li className="flex items-center gap-2"><Icon name="truck" className="size-5 text-hide" /> {site.delivery.fee ? `${formatPrice(site.delivery.fee)} delivery, free over ${formatPrice(site.delivery.freeOver)}` : 'Free delivery'}</li>
             <li className="flex items-center gap-2"><Icon name="return" className="size-5 text-hide" /> {site.returnsDays}-day returns</li>
-            <li className="flex items-center gap-2"><Icon name="shield" className="size-5 text-hide" /> Cash on delivery</li>
+            <li className="flex items-center gap-2"><Icon name="shield" className="size-5 text-hide" /> COD, Easypaisa or SadaPay</li>
           </ul>
 
           <section aria-labelledby="details-title" className="mt-10">

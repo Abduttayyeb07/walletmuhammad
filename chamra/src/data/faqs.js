@@ -9,7 +9,7 @@ export const faqGroups = [
     items: [
       {
         q: 'Is the leather real?',
-        a: 'Yes. Every product is made from genuine cowhide leather. Some pieces use full-grain leather, which is the top layer of the hide and the most durable. The product page says which.',
+        a: 'Yes. Every product is made by hand from 100% real cowhide leather. Some pieces use full-grain leather, which is the top layer of the hide and the most durable. The product page says which.',
       },
       {
         q: 'Will the colour change over time?',
@@ -21,7 +21,7 @@ export const faqGroups = [
       },
       {
         q: 'Why are your prices lower than other local leather brands?',
-        a: 'We sell only through our own website and WhatsApp, work directly with the workshop, and keep packaging simple. We aim to price about 30% below comparable local brands. Prices may change once supplier rates are confirmed.',
+        a: 'We sell only through our own website and WhatsApp, work directly with the workshop, and keep packaging simple.',
       },
     ],
   },
@@ -54,12 +54,16 @@ export const faqGroups = [
         a: 'Yes. Cash on delivery is available across Pakistan. We call or message you on WhatsApp to confirm your order before it ships.',
       },
       {
+        q: 'How do I pay with Easypaisa or SadaPay?',
+        a: 'Choose Easypaisa or SadaPay at checkout and place your order. We show you the account number and the exact amount. Send the money from your app, then upload a screenshot of the payment. Our team checks it and confirms your order.',
+      },
+      {
         q: 'How do I track my order?',
         a: 'After you order, you get an order number. Enter it with your phone number on the Track order page. Once the courier collects your parcel, we also send the courier tracking number on WhatsApp.',
       },
       {
         q: 'What does pre-order mean?',
-        a: `The item is being made in the next batch. You order now and we ship it in ${d.preorderLead}. You pay on delivery, so you pay nothing until it arrives.`,
+        a: `The item is being made in the next batch. You order now and we ship it in ${d.preorderLead}. With cash on delivery you pay nothing until it arrives.`,
       },
     ],
   },

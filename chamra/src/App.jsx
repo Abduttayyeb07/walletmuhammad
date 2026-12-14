@@ -17,6 +17,7 @@ const About = lazy(() => import('./pages/About'))
 const Faq = lazy(() => import('./pages/Faq'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Policy = lazy(() => import('./pages/Policy'))
+const Admin = lazy(() => import('./pages/Admin'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 export default function App() {
@@ -49,6 +50,7 @@ export default function App() {
         <Route path="faq" element={<Faq />} />
         <Route path="contact" element={<Contact />} />
         <Route path="policies/:slug" element={<Policy />} />
+        <Route path="admin" element={<Admin />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

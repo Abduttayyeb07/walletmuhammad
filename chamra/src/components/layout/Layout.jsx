@@ -1,6 +1,6 @@
 import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
-import DemoBanner from './DemoBanner'
+import AnnouncementBar from './AnnouncementBar'
 import Header from './Header'
 import Footer from './Footer'
 import CartDrawer from '../cart/CartDrawer'
@@ -18,7 +18,7 @@ export default function Layout() {
       <a href="#main" className="sr-only z-50 rounded bg-forest px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
         Skip to content
       </a>
-      <DemoBanner />
+      <AnnouncementBar />
       <Header />
       <main id="main" className="flex-1">
         {/* Pages load on demand; this keeps the space while one downloads. */}

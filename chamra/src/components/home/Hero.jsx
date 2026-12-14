@@ -14,8 +14,8 @@ export default function Hero() {
           Genuine leather wallets, priced fairly.
         </h1>
         <p className="mt-6 max-w-[34rem] font-serif text-xl leading-relaxed text-stone">
-          Real cowhide, stitched with waxed thread and delivered anywhere in Pakistan. Pay cash on delivery, and return it
-          within {site.returnsDays} days if it isn’t right.
+          100% real leather, cut and stitched by hand, delivered anywhere in Pakistan. Pay cash on delivery, by Easypaisa or
+          by SadaPay, and return it within {site.returnsDays} days if it isn’t right.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/shop?category=wallets" className="btn btn-primary">Shop wallets</Link>

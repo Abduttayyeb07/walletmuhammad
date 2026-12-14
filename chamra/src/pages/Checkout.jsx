@@ -8,7 +8,8 @@ import { cities, site } from '../config/site'
 import { getProduct } from '../data/products'
 import { formatDate, formatPrice } from '../utils/format'
 import { deliveryEstimate, linePrice } from '../utils/pricing'
-import { newOrderId, normalisePhone, saveOrder } from '../utils/orders'
+import { normalisePhone, rememberOrder } from '../utils/orders'
+import { placeOrder } from '../utils/api'
 import Img from '../components/ui/Img'
 
 const empty = { name: '', phone: '', email: '', city: '', address: '', notes: '', payment: 'cod', agree: false }
@@ -30,6 +31,7 @@ export default function Checkout() {
   const [form, setForm] = useState(empty)
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
+  const [serverError, setServerError] = useState('')
   const formRef = useRef(null)
 
   const set = (key) => (e) => {
@@ -54,7 +56,7 @@ export default function Checkout() {
 
   const estimate = deliveryEstimate(lines, form.city)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     const found = validate(form)
     setErrors(found)
@@ -66,33 +68,27 @@ export default function Checkout() {
     }
 
     setSubmitting(true)
-    const order = {
-      id: newOrderId(),
-      createdAt: new Date().toISOString(),
-      items: lines.map((l) => {
-        const p = getProduct(l.productId)
-        return { productId: p.id, name: p.name, sku: p.sku, image: p.image, qty: l.qty, engraving: l.engraving, lineTotal: linePrice(l) }
-      }),
-      totals,
-      customer: {
+    setServerError('')
+    try {
+      const order = await placeOrder({
         name: form.name.trim(),
         phone: normalisePhone(form.phone),
         email: form.email.trim(),
         city: form.city,
         address: form.address.trim(),
-      },
-      notes: form.notes.trim(),
-      payment: form.payment === 'cod' ? 'Cash on delivery' : 'Test payment (simulated, approved)',
-      estimate: { from: estimate.from.toISOString(), to: estimate.to.toISOString() },
-      simulated: true,
-    }
-
-    // Short pause so the test payment feels like a real gateway response.
-    setTimeout(() => {
-      saveOrder(order)
+        notes: form.notes.trim(),
+        paymentMethod: form.payment,
+        items: lines.map(({ productId, qty, engraving }) => ({ productId, qty, engraving })),
+        // The server works out the price itself and refuses if it differs from this.
+        expectedTotal: totals.total,
+      })
+      rememberOrder(order.id, order.customer.phone)
       clearCart()
       navigate(`/order/${order.id}`, { state: { order } })
-    }, form.payment === 'test' ? 1200 : 400)
+    } catch (err) {
+      setServerError(err.message)
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -100,7 +96,7 @@ export default function Checkout() {
       <Seo title="Checkout" />
       <div className="container-page pt-10 sm:pt-14">
         <h1 className="text-4xl font-bold tracking-tight text-forest sm:text-5xl">Checkout</h1>
-        <p className="mt-2 font-serif text-lg text-stone">We’ll call or WhatsApp you to confirm before your order ships.</p>
+        <p className="mt-2 font-serif text-lg text-stone">We confirm every order before it ships.</p>
       </div>
 
       <form ref={formRef} onSubmit={handleSubmit} noValidate className="container-page mt-8 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
@@ -114,7 +110,7 @@ export default function Checkout() {
               <Field id="phone" label="Mobile number" error={errors.phone} hint="For delivery and order confirmation.">
                 {(p) => <input {...p} className="field" type="tel" inputMode="tel" autoComplete="tel" placeholder="0300 1234567" value={form.phone} onChange={set('phone')} />}
               </Field>
-              <Field id="email" label="Email" optional error={errors.email} hint="For an order receipt.">
+              <Field id="email" label="Email" optional error={errors.email} hint="If you’d like us to email you.">
                 {(p) => <input {...p} className="field" type="email" autoComplete="email" value={form.email} onChange={set('email')} />}
               </Field>
             </div>
@@ -143,7 +139,8 @@ export default function Checkout() {
             <div className="space-y-3">
               {[
                 { value: 'cod', title: 'Cash on delivery', text: 'Pay the courier in cash when your parcel arrives.' },
-                { value: 'test', title: 'Test payment', text: 'Simulates an approved online payment for this class demo. No card details are asked for or stored.' },
+                { value: 'easypaisa', title: 'Easypaisa', text: 'Send the money from your app, then upload a screenshot.' },
+                { value: 'sadapay', title: 'SadaPay', text: 'Send the money from your app, then upload a screenshot.' },
               ].map((opt) => (
                 <label key={opt.value} className={`flex cursor-pointer gap-3 rounded-2xl border-[1.5px] bg-white p-4 ${form.payment === opt.value ? 'border-forest' : 'border-line'}`}>
                   <input type="radio" name="payment" value={opt.value} checked={form.payment === opt.value} onChange={set('payment')} className="mt-1 size-4 accent-forest" />
@@ -161,7 +158,7 @@ export default function Checkout() {
               <input type="checkbox" checked={form.agree} onChange={set('agree')} className="mt-1 size-4 accent-forest" aria-invalid={Boolean(errors.agree)} aria-describedby={errors.agree ? 'agree-error' : undefined} />
               <span className="text-[0.9375rem]">
                 I agree to the <Link to="/policies/terms" target="_blank" className="underline underline-offset-4">terms of sale</Link> and{' '}
-                <Link to="/policies/returns" target="_blank" className="underline underline-offset-4">returns policy</Link>, and understand this is a student demo store.
+                <Link to="/policies/returns" target="_blank" className="underline underline-offset-4">returns policy</Link>.
               </span>
             </label>
             {errors.agree && <p id="agree-error" className="mt-1 pl-7 text-sm font-medium text-[#B3261E]">{errors.agree}</p>}
@@ -193,9 +190,12 @@ export default function Checkout() {
               )}
             </p>
             <button type="submit" disabled={submitting} className="btn btn-tan mt-5 w-full min-h-[3.25rem] text-base">
-              {submitting ? (form.payment === 'test' ? 'Processing test payment…' : 'Placing order…') : `Place order · ${formatPrice(totals.total)}`}
+              {submitting ? 'Placing order…' : `Place order · ${formatPrice(totals.total)}`}
             </button>
-            <p className="mt-3 text-center text-xs text-stone">Demo store: no real order is created and no money is charged.</p>
+            {serverError && <p role="alert" className="mt-3 text-sm font-medium text-[#B3261E]">{serverError}</p>}
+            <p className="mt-3 text-center text-xs text-stone">
+              {form.payment === 'cod' ? 'You pay the courier when your order arrives.' : `We show you the ${site.payments[form.payment].name} number on the next page.`}
+            </p>
           </OrderSummary>
         </div>
       </form>

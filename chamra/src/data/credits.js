@@ -1,5 +1,4 @@
-// Photos are free-to-use images from Unsplash (Unsplash License), used as stand-ins
-// until we shoot our own products. Listed here for responsible-use transparency.
+// Sources of the photos on the site (free to use under the Unsplash License).
 const page = (id) => `https://unsplash.com/photos/${id}`
 const img = (id) => `https://images.unsplash.com/photo-${id}`
 

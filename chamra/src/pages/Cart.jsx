@@ -37,7 +37,7 @@ export default function Cart() {
             <div className="lg:sticky lg:top-24 lg:self-start">
               <OrderSummary totals={totals}>
                 <Link to="/checkout" className="btn btn-primary mt-5 w-full">Go to checkout</Link>
-                <p className="mt-3 text-center text-sm text-stone">Cash on delivery or test payment. No card details needed.</p>
+                <p className="mt-3 text-center text-sm text-stone">Cash on delivery, Easypaisa or SadaPay.</p>
               </OrderSummary>
             </div>
           </div>

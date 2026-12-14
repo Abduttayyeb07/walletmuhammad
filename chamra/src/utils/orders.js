@@ -1,35 +1,29 @@
-// Simulated order storage for the class demo. Orders are saved only in this
-// browser's localStorage. No payment is taken and nothing is sent to a server.
-
-const KEY = 'chamra.orders'
+// Remembers which orders were placed in this browser (order number -> phone), so the
+// order page can be reopened without typing the phone again. The orders themselves are
+// in the database.
+const KEY = 'chamra.myOrders'
 
 function readAll() {
   try {
-    return JSON.parse(localStorage.getItem(KEY)) || []
+    return JSON.parse(localStorage.getItem(KEY)) || {}
   } catch {
-    return []
+    return {}
   }
 }
 
-export function saveOrder(order) {
-  const orders = readAll()
-  orders.unshift(order)
+export function rememberOrder(id, phone) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(orders.slice(0, 20)))
+    localStorage.setItem(KEY, JSON.stringify({ ...readAll(), [id]: phone }))
   } catch {
-    // Storage can be blocked in private windows; the confirmation page still works from state.
+    // Storage can be blocked in private windows; Track order still works.
   }
 }
 
-export function findOrder(id) {
-  return readAll().find((o) => o.id === id.trim().toUpperCase())
+export function rememberedPhone(id) {
+  return readAll()[id]
 }
 
-export function newOrderId() {
-  const n = Math.floor(100000 + Math.random() * 900000)
-  return `CH-${n}`
-}
-
+// Turns +92 300..., 0092 300... and 0300-... into 03001234567.
 export function normalisePhone(phone) {
-  return phone.replace(/[^\d]/g, '').replace(/^92/, '0')
+  return phone.replace(/\D/g, '').replace(/^(00)?92/, '0')
 }

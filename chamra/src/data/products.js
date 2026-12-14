@@ -1,6 +1,5 @@
-// Product catalogue. Prices follow the Milestone 1 pricing logic:
-// about 70% of a comparable local brand's sale price, rounded. All prices are
-// approximate until manufacturer quotes are locked. Availability is assumed.
+// Product catalogue. After changing a price, stock status or product here, open /admin
+// and press "Update prices" so the database accepts orders at the new price.
 
 export const categories = [
   { slug: 'wallets', name: 'Wallets', blurb: 'Bifolds and zip wallets for cash and cards.', image: '/images/dutch-wallet.jpg' },

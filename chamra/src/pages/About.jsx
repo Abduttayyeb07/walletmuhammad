@@ -6,10 +6,10 @@ import { site } from '../config/site'
 import Img from '../components/ui/Img'
 
 const steps = [
-  { title: 'We source the leather', text: 'We are getting quotes from leather workshops and tanneries in Pakistan. Each hide is checked for thickness, grain and colour before cutting.' },
-  { title: 'A partner workshop makes each piece', text: 'Cut, stitched with waxed thread and edge-finished by hand. Each batch is checked before it reaches us.' },
-  { title: 'We pack and ship from Karachi', text: 'Orders are confirmed on WhatsApp, packed the same or next working day and handed to a tracked courier.' },
-  { title: 'You check it at your door', text: `Pay cash on delivery. If it isn’t right, return it within ${site.returnsDays} days and we arrange the pickup.` },
+  { title: 'We choose the leather', text: 'We use 100% real leather and check the thickness, grain and colour of each hide before cutting.' },
+  { title: 'We make it by hand', text: 'Each piece is cut, stitched with waxed thread and edge-finished by hand, then checked before it is packed.' },
+  { title: 'We confirm and ship', text: 'We confirm your order or your payment, pack it and hand it to a tracked courier.' },
+  { title: 'You check it at your door', text: `If it isn’t right, return it within ${site.returnsDays} days and we arrange the pickup.` },
 ]
 
 export default function About() {
@@ -20,20 +20,24 @@ export default function About() {
 
   return (
     <>
-      <Seo title="About us" description="Why we started Chamra, how our leather goods are made and how orders are fulfilled." />
+      <Seo title="About us" description="Chamra makes wallets, card holders and bags by hand from 100% real leather. See how each piece is made and delivered." />
 
       <section className="container-page grid items-center gap-10 pt-10 sm:pt-14 lg:grid-cols-2 lg:gap-16">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight text-forest sm:text-5xl">Leather you can trust, at a price that makes sense.</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-forest sm:text-5xl">Real leather, made by hand.</h1>
           <div className="prose-serif mt-6 max-w-xl text-ink/85">
             <p>
-              We are four students at SZABIST who kept running into the same problem. Imported wallets cost too much,
-              cheap ones fall apart in a few months, and buying from Instagram sellers means guessing whether the leather is real.
+              {site.name} means leather in Urdu, and leather is all we do. We make wallets, card holders, bags and
+              accessories from 100% real leather. No rexine, no PU and no bonded leather sold as the real thing.
             </p>
             <p>
-              {site.name} (Urdu for leather) sells genuine leather wallets, card holders and bags straight to you. We aim to price about
-              30% below comparable local brands by selling only through our own store and WhatsApp, and by keeping
-              packaging simple.
+              Every product is 100% handmade. Our craftsmen cut each piece, stitch it with waxed thread and finish the
+              edges by hand. That takes longer than a machine, but the stitching holds, and the leather looks better
+              the more you use it.
+            </p>
+            <p>
+              We sell straight to you through this website and WhatsApp, with no shop rent or middlemen to pay for.
+              That’s how we keep handmade leather at a fair price.
             </p>
           </div>
         </div>
@@ -51,16 +55,6 @@ export default function About() {
             </li>
           ))}
         </ol>
-      </section>
-
-      <section aria-labelledby="honest-title" className="container-page mt-20 grid gap-8 rounded-[1.5rem] bg-mist p-8 sm:p-10 lg:grid-cols-[1fr_1.5fr]">
-        <h2 id="honest-title" className="text-3xl font-bold tracking-tight">What we’re honest about</h2>
-        <ul className="space-y-3 font-serif text-[1.0625rem] leading-relaxed">
-          <li>This store is a student project for AF4711 (E-Commerce and MIS). Checkout is simulated and no payment is taken.</li>
-          <li>Prices are approximate until our manufacturer confirms rates. Stock levels shown are planning assumptions.</li>
-          <li>We don’t show customer reviews yet, because we don’t have real customers yet. We won’t invent them.</li>
-          <li>Product photos are stand-in images from Unsplash until we photograph our own samples. They are credited below.</li>
-        </ul>
       </section>
 
       <section id="image-credits" aria-labelledby="credits-title" className="container-page mt-20 scroll-mt-24">
