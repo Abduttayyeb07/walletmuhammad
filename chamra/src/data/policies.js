@@ -34,7 +34,7 @@ export const policies = {
     intro: 'We collect only what we need to deliver your order.',
     sections: [
       { h: 'What we collect', p: ['Your name, mobile number, delivery address and, if you give it, your email. If you pay by Easypaisa or NayaPay, we also keep the payment screenshot you upload. We never ask for your PIN, OTP or card number.'] },
-      { h: 'How we use it', p: ['To confirm and deliver your order, check your payment, arrange returns and answer your questions. We share your name, phone and address only with our courier.'] },
+      { h: 'How we use it', p: ['To confirm and deliver your order, email you when it is confirmed, check your payment, arrange returns and answer your questions. We share your name, phone and address only with our courier.'] },
       { h: 'Where it is stored', p: ['Orders and payment screenshots are stored in a secure online database (Supabase) that only our team can open. Your cart, and the order numbers you placed, are also saved in your own browser so you can come back to them.'] },
       { h: 'Marketing', p: ['We will not send you promotional messages unless you ask to join our WhatsApp broadcast list. You can leave it at any time.'] },
       { h: 'Your rights', p: [`You can ask us what we hold about you, or ask us to delete it, by emailing ${site.contact.email}.`] },

@@ -111,7 +111,7 @@ export default function Checkout() {
               <Field id="phone" label="Mobile number" error={errors.phone} hint="For delivery and order confirmation.">
                 {(p) => <input {...p} className="field" type="tel" inputMode="tel" autoComplete="tel" placeholder="0300 1234567" value={form.phone} onChange={set('phone')} />}
               </Field>
-              <Field id="email" label="Email" optional error={errors.email} hint="If you’d like us to email you.">
+              <Field id="email" label="Email" optional error={errors.email} hint="We email you when your order is confirmed.">
                 {(p) => <input {...p} className="field" type="email" autoComplete="email" value={form.email} onChange={set('email')} />}
               </Field>
             </div>

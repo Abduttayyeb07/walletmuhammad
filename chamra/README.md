@@ -24,6 +24,13 @@ npm run build    # production build in dist/
 
 **Admin login:** in the Supabase dashboard, open the `chamra-store` project, go to Authentication > Users > Add user, and create a user with an email listed in `private.admin_emails` (currently `hideandstitch259@gmail.com`). To allow another email, run `insert into private.admin_emails values ('name@example.com');` (lowercase) in the SQL editor, then add that user.
 
+**Confirmation emails:** when an order is confirmed in `/admin`, the `send-order-email` Supabase function emails the customer from the store's Gmail. To set it up:
+
+1. Turn on 2-Step Verification for the store's Google account, then create an app password at https://myaccount.google.com/apppasswords.
+2. In the Supabase dashboard, open Edge Functions > Secrets and add `GMAIL_USER` (the Gmail address) and `GMAIL_APP_PASSWORD` (the 16 letters).
+
+Never put the app password in this repo. The email's text and design are in `supabase/functions/send-order-email/email.js`.
+
 **After changing a price, stock status, delivery fee, online discount or product:** deploy the site, then open `/admin` and press **Update prices**. Until then the database refuses orders at the new price.
 
 Contact details, account numbers and fees are in `src/config/site.js`. The database setup is in `supabase/migrations/`.

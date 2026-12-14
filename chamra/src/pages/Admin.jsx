@@ -4,7 +4,8 @@ import Seo from '../components/ui/Seo'
 import Field from '../components/ui/Field'
 import { site } from '../config/site'
 import { products } from '../data/products'
-import { formatPrice } from '../utils/format'
+import { formatDate, formatPrice } from '../utils/format'
+import { deliveryEstimate } from '../utils/pricing'
 
 // Private page for the Hide-N-Stitch team: check payments and update orders.
 // The database itself refuses anyone who isn't on the admin list.
@@ -12,6 +13,24 @@ const db = createClient(site.backend.url, site.backend.publicKey)
 
 const paymentLabels = { cod: 'Cash on delivery', awaiting: 'Waiting for payment', review: 'Check payment', paid: 'Paid', rejected: 'Payment rejected' }
 const orderLabels = { placed: 'Placed', confirmed: 'Confirmed', dispatched: 'Handed to courier', delivered: 'Delivered', cancelled: 'Cancelled' }
+
+const emailProblems = {
+  NOT_SET_UP: 'Email isn’t set up yet: add the Gmail secrets in Supabase (see the README).',
+  GMAIL_LOGIN: 'Gmail refused the login. Check the GMAIL_USER and GMAIL_APP_PASSWORD secrets in Supabase.',
+  NO_EMAIL: 'This customer’s email address isn’t valid. Tell them on WhatsApp instead.',
+  SIGN_IN: 'Your sign-in has expired. Sign out and sign in again.',
+}
+
+// Sends the "your order is confirmed" email. Resolves to the time sent, or throws a readable error.
+async function sendConfirmation(order) {
+  const days = deliveryEstimate(order.items, order.city, new Date(order.created_at))
+  const { data, error } = await db.functions.invoke('send-order-email', {
+    body: { orderId: order.id, delivery: `${formatDate(days.from)} to ${formatDate(days.to)}` },
+  })
+  if (!error) return data.sentAt
+  const reason = await error.context?.json?.().catch(() => null)
+  throw new Error(emailProblems[reason?.error] || 'The email couldn’t be sent. Try again in a minute.')
+}
 
 const filters = {
   review: { label: 'Payments to check', test: (o) => o.payment_status === 'review' && o.order_status !== 'cancelled' },
@@ -47,17 +66,32 @@ function SignIn() {
   )
 }
 
-function OrderCard({ order, onSave }) {
+function OrderCard({ order, onSave, onEmailed }) {
   const [tracking, setTracking] = useState(order.tracking_no)
   const [proof, setProof] = useState('')
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [emailNote, setEmailNote] = useState('')
+  const confirmed = ['confirmed', 'dispatched', 'delivered'].includes(order.order_status)
 
   const save = async (changes) => {
     setBusy(true)
-    setError((await onSave(order, changes)) || '')
+    const failed = await onSave(order, changes)
+    setError(failed || '')
     setBusy(false)
+    // Tell the customer the first time their order is confirmed.
+    if (!failed && changes.order_status === 'confirmed' && order.email && !order.confirmation_email_at) await email()
+  }
+
+  const email = async () => {
+    setEmailNote('Sending confirmation email…')
+    try {
+      onEmailed(order, await sendConfirmation(order))
+      setEmailNote('')
+    } catch (err) {
+      setEmailNote(`The order is confirmed, but the customer hasn’t been emailed. ${err.message}`)
+    }
   }
 
   // The screenshot is private, so ask for a link that works for a few minutes.
@@ -122,6 +156,22 @@ function OrderCard({ order, onSave }) {
         </Field>
         <button type="button" disabled={busy || tracking === order.tracking_no} onClick={() => save({ tracking_no: tracking.trim() })} className="btn btn-outline">Save tracking number</button>
       </div>
+      {confirmed && (
+        <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
+          <p role="status">
+            {emailNote || (!order.email
+              ? 'No email address given. Tell the customer on WhatsApp.'
+              : order.confirmation_email_at
+                ? `Confirmation emailed to ${order.email} on ${new Date(order.confirmation_email_at).toLocaleString('en-PK', { dateStyle: 'medium', timeStyle: 'short' })}.`
+                : 'Confirmation email not sent yet.')}
+          </p>
+          {order.email && emailNote !== 'Sending confirmation email…' && (
+            <button type="button" onClick={email} className="font-semibold text-forest underline underline-offset-4">
+              {order.confirmation_email_at ? 'Send again' : 'Send confirmation email'}
+            </button>
+          )}
+        </div>
+      )}
       {error && <p role="alert" className="mt-3 text-sm font-medium text-[#B3261E]">{error}</p>}
     </li>
   )
@@ -156,6 +206,9 @@ export default function Admin() {
     if (error || !data.length) return 'That change wasn’t saved. Refresh and try again.'
     setOrders((list) => list.map((o) => (o.id === order.id ? data[0] : o)))
   }
+
+  const markEmailed = (order, sentAt) =>
+    setOrders((list) => list.map((o) => (o.id === order.id ? { ...o, confirmation_email_at: sentAt } : o)))
 
   // Copies prices, stock status and fees from the website into the database.
   const updatePrices = async () => {
@@ -193,7 +246,7 @@ export default function Admin() {
           </div>
           {notice && <p role="status" className="mt-4 rounded-xl bg-mist px-4 py-3 text-sm">{notice}</p>}
           {shown?.length === 0 && <p className="mt-8 text-stone">{filter === 'review' ? 'No payments to check right now.' : 'No orders here yet.'}</p>}
-          <ul className="mt-6 space-y-4">{shown?.map((o) => <OrderCard key={o.id} order={o} onSave={saveOrder} />)}</ul>
+          <ul className="mt-6 space-y-4">{shown?.map((o) => <OrderCard key={o.id} order={o} onSave={saveOrder} onEmailed={markEmailed} />)}</ul>
         </>
       )}
     </div>
