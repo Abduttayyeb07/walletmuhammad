@@ -44,7 +44,7 @@ export default function TrackOrder() {
       <div className="container-page">
         <form onSubmit={handleSubmit} noValidate className="flex max-w-3xl flex-col gap-4 sm:flex-row sm:items-end">
           <Field id="order-id" label="Order number" className="flex-1">
-            {(p) => <input {...p} className="field uppercase" placeholder="CH-7K4M9Q2" autoComplete="off" value={orderId} onChange={(e) => setOrderId(e.target.value)} />}
+            {(p) => <input {...p} className="field uppercase" placeholder="HS-7K4M9Q2" autoComplete="off" value={orderId} onChange={(e) => setOrderId(e.target.value)} />}
           </Field>
           <Field id="track-phone" label="Phone number" className="flex-1">
             {(p) => <input {...p} className="field" type="tel" autoComplete="tel" placeholder="0300 1234567" value={phone} onChange={(e) => setPhone(e.target.value)} />}

@@ -6,7 +6,7 @@ import { site } from '../config/site'
 import { products } from '../data/products'
 import { formatPrice } from '../utils/format'
 
-// Private page for the Chamra team: check payments and update orders.
+// Private page for the Hide-N-Stitch team: check payments and update orders.
 // The database itself refuses anyone who isn't on the admin list.
 const db = createClient(site.backend.url, site.backend.publicKey)
 

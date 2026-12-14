@@ -1,4 +1,4 @@
-# Chamra: online leather goods store
+# Hide-N-Stitch: online leather goods store
 
 React storefront with 16 products, a cart, engraving, checkout (cash on delivery, Easypaisa or SadaPay), payment screenshots, order tracking, and a private admin page. Orders are stored in Supabase.
 

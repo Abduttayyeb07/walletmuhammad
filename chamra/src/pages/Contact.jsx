@@ -27,7 +27,7 @@ export default function Contact() {
 
   return (
     <>
-      <Seo title="Contact us" description="Contact Chamra on WhatsApp or email about products, orders, returns and corporate gifts." />
+      <Seo title="Contact us" description="Contact Hide-N-Stitch on WhatsApp or email about products, orders, returns and corporate gifts." />
       <PageHeader title="Contact us" intro={`We reply on WhatsApp ${site.contact.hours.toLowerCase()}, usually within a few hours.`} />
 
       <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.4fr]">

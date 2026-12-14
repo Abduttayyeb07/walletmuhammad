@@ -1,13 +1,13 @@
 # walletmuhammad
 
-Chamra, an online store for genuine leather wallets, card holders and bags in Pakistan. Group project for AF4711 E-Commerce & MIS (SZABIST).
+Hide-N-Stitch, an online store for genuine leather wallets, card holders and bags in Pakistan. Group project for AF4711 E-Commerce & MIS (SZABIST).
 
 ## What's here
 
 | Folder | What it is |
 |---|---|
-| [`shopify/`](shopify/) | **The live store** on Shopify, the platform chosen in the Milestone 1 blueprint: theme, product import CSV, policies and step-by-step setup. Start with [`shopify/SETUP.md`](shopify/SETUP.md). |
-| [`chamra/`](chamra/) | A standalone React version of the same store (React, Vite, Tailwind) with a simulated cart and checkout. Useful as a backup demo; see [`chamra/README.md`](chamra/README.md). |
+| [`shopify/`](shopify/) | An alternative version of the store (older branding and contact details) on Shopify, the platform chosen in the Milestone 1 blueprint: theme, product import CSV, policies and step-by-step setup. Start with [`shopify/SETUP.md`](shopify/SETUP.md). |
+| [`chamra/`](chamra/) | The React store deployed on Vercel (React, Vite, Tailwind, Supabase), with real orders and an admin page; see [`chamra/README.md`](chamra/README.md). |
 
 ## Quick start (Shopify)
 

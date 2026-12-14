@@ -40,7 +40,7 @@ export default function Shop() {
     <>
       <Seo
         title={category ? `Leather ${category.name.toLowerCase()}` : 'Shop all leather goods'}
-        description={category ? `${category.blurb} Genuine leather ${category.name.toLowerCase()} delivered across Pakistan.` : 'Browse all Chamra wallets, card holders, bags and accessories.'}
+        description={category ? `${category.blurb} Genuine leather ${category.name.toLowerCase()} delivered across Pakistan.` : 'Browse all Hide-N-Stitch wallets, card holders, bags and accessories.'}
       />
       <PageHeader
         title={category ? category.name : 'Shop all'}

@@ -3,8 +3,8 @@
 // by the database: after changing them, open /admin and press "Update prices".
 
 export const site = {
-  name: 'Chamra',
-  legalName: 'Chamra Leather Co.',
+  name: 'Hide-N-Stitch',
+  legalName: 'Hide-N-Stitch',
   tagline: '100% real leather, made by hand.',
   currency: 'PKR',
 

@@ -20,14 +20,14 @@ export default function About() {
 
   return (
     <>
-      <Seo title="About us" description="Chamra makes wallets, card holders and bags by hand from 100% real leather. See how each piece is made and delivered." />
+      <Seo title="About us" description="Hide-N-Stitch makes wallets, card holders and bags by hand from 100% real leather. See how each piece is made and delivered." />
 
       <section className="container-page grid items-center gap-10 pt-10 sm:pt-14 lg:grid-cols-2 lg:gap-16">
         <div>
           <h1 className="text-4xl font-bold tracking-tight text-forest sm:text-5xl">Real leather, made by hand.</h1>
           <div className="prose-serif mt-6 max-w-xl text-ink/85">
             <p>
-              {site.name} means leather in Urdu, and leather is all we do. We make wallets, card holders, bags and
+              At {site.name}, leather is all we do. We make wallets, card holders, bags and
               accessories from 100% real leather. No rexine, no PU and no bonded leather sold as the real thing.
             </p>
             <p>
