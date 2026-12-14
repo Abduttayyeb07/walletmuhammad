@@ -1,6 +1,6 @@
 # Hide-N-Stitch: online leather goods store
 
-React storefront with 16 products, a cart, engraving, checkout (cash on delivery, Easypaisa or NayaPay), payment screenshots, order tracking, and a private admin page. Orders are stored in Supabase.
+React storefront with 21 products, a cart, engraving, checkout (cash on delivery, Easypaisa or NayaPay), payment screenshots, order tracking, and a private admin page. Orders are stored in Supabase.
 
 ## Run it
 

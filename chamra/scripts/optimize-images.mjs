@@ -20,6 +20,9 @@ const FULL = [480, 800, 1200]
 // cuts off the product (values: 'north', 'south', 'east', 'west', 'centre').
 const CROP = { 'key-fob': 'north', 'long-zip-wallet': 'east', 'gift-set': 'centre' }
 
+// Photos only ever shown as squares, so they don't need the original-shape set.
+const SQUARE_ONLY = /^dapper-bag-/
+
 fs.rmSync(OUT, { recursive: true, force: true })
 fs.mkdirSync(OUT, { recursive: true })
 
@@ -42,12 +45,12 @@ for (const file of files) {
     const p = sharp(input).resize(w, w, { fit: 'cover', position, withoutEnlargement: true })
     make(p, `${name}-sq-${w}`)
   }
-  for (const w of FULL) {
+  for (const w of SQUARE_ONLY.test(name) ? [] : FULL) {
     make(sharp(input).resize({ width: w, withoutEnlargement: true }), `${name}-${w}`)
   }
   // JPEG fallbacks for very old browsers (one size each).
   jobs.push(sharp(input).resize(640, 640, { fit: 'cover', position }).jpeg({ quality: 72, mozjpeg: true }).toFile(`${OUT}/${name}-sq-640.jpg`))
-  jobs.push(sharp(input).resize({ width: 800 }).jpeg({ quality: 72, mozjpeg: true }).toFile(`${OUT}/${name}-800.jpg`))
+  if (!SQUARE_ONLY.test(name)) jobs.push(sharp(input).resize({ width: 800 }).jpeg({ quality: 72, mozjpeg: true }).toFile(`${OUT}/${name}-800.jpg`))
 
   await Promise.all(jobs)
   console.log('done', name)

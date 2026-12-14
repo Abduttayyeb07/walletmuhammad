@@ -4,7 +4,6 @@ import Seo from '../components/ui/Seo'
 import Icon from '../components/ui/Icon'
 import Accordion from '../components/ui/Accordion'
 import Price from '../components/product/Price'
-import StockBadge from '../components/product/StockBadge'
 import QuantityPicker from '../components/product/QuantityPicker'
 import ProductGrid from '../components/product/ProductGrid'
 import NotFound from './NotFound'
@@ -13,7 +12,8 @@ import { productFaqs } from '../data/faqs'
 import { useCart } from '../context/CartContext'
 import { site } from '../config/site'
 import { formatPrice } from '../utils/format'
-import Img from '../components/ui/Img'
+import ProductGallery from '../components/product/ProductGallery'
+import ColourPicker from '../components/product/ColourPicker'
 
 export default function ProductPage() {
   const { id } = useParams()
@@ -34,7 +34,7 @@ function ProductView({ product }) {
   const soldOut = product.status === 'sold-out'
   const preorder = product.status === 'pre-order'
   const unitPrice = product.price + (engrave && engraving.trim() ? site.engraving.price : 0)
-  const related = products.filter((p) => p.category === product.category && p.id !== product.id && p.status !== 'sold-out').slice(0, 4)
+  const related = products.filter((p) => p.category === product.category && p.id !== product.id && !(p.group && p.group === product.group) && p.status !== 'sold-out').slice(0, 4)
 
   const handleAdd = (e) => {
     e.preventDefault()
@@ -66,10 +66,7 @@ function ProductView({ product }) {
 
       <div className="container-page grid gap-10 pt-6 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <div className="relative overflow-hidden rounded-[1.5rem] bg-mist">
-            <Img src={product.image} alt={product.alt} square priority sizes="(min-width: 1024px) 620px, 100vw" className={`aspect-square w-full object-cover ${soldOut ? 'opacity-70' : ''}`} />
-            <StockBadge status={product.status} className="absolute top-4 left-4" />
-          </div>
+          <ProductGallery product={product} />
         </div>
 
         <div>
@@ -78,11 +75,13 @@ function ProductView({ product }) {
           <div className="mt-4"><Price product={product} size="lg" /></div>
           <p className="mt-2 text-sm text-stone">
             {preorder
-              ? `Pre-order: ships in ${site.delivery.preorderLead}. Pay on delivery.`
+              ? `Pre-order: ships in ${site.delivery.preorderLead}.`
               : soldOut
                 ? 'Sold out. Message us on WhatsApp to hear when it’s back.'
                 : `In stock. Delivery in ${site.delivery.majorCities} to major cities.`}
           </p>
+
+          {product.group && <ColourPicker product={product} />}
 
           <div className="prose-serif mt-6 text-ink/90">
             <p>{product.description}</p>
@@ -141,7 +140,7 @@ function ProductView({ product }) {
           <section aria-labelledby="details-title" className="mt-10">
             <h2 id="details-title" className="text-xl font-bold">Details</h2>
             <dl className="mt-3 divide-y divide-line border-y border-line text-[0.9375rem]">
-              <div className="flex justify-between gap-4 py-2.5"><dt className="text-stone">Size</dt><dd>{product.size}</dd></div>
+              {product.size && <div className="flex justify-between gap-4 py-2.5"><dt className="text-stone">Size</dt><dd>{product.size}</dd></div>}
               <div className="flex justify-between gap-4 py-2.5"><dt className="text-stone">Colour</dt><dd>{product.colour}</dd></div>
               <div className="flex justify-between gap-4 py-2.5"><dt className="text-stone">SKU</dt><dd>{product.sku}</dd></div>
             </dl>

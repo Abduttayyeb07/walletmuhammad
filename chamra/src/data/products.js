@@ -8,7 +8,43 @@ export const categories = [
   { slug: 'accessories', name: 'Accessories', blurb: 'Belts, key fobs, journal covers and gifts.', image: '/images/journal-cover.jpg' },
 ]
 
+// The Dapper Bag comes in five colours. Each colour is its own product with its own SKU,
+// and `group` links them so the product page can show colour buttons.
+const dapperBag = ({ colour, sku, swatch, featured = false }) => {
+  const slug = `dapper-bag-${colour.toLowerCase()}`
+  const name = `${colour} Dapper Bag`
+  return {
+    id: slug,
+    sku,
+    name,
+    category: 'bags',
+    group: 'dapper-bag',
+    swatch,
+    price: 9100,
+    status: 'pre-order',
+    featured,
+    engravable: false,
+    image: `/images/${slug}.jpg`,
+    alt: `${name}, a boxy leather zip bag with a leather strap, seen from the side`,
+    gallery: [
+      { image: `/images/${slug}-angle.jpg`, alt: `${name} from above, showing the full-length metal zip and the strap` },
+      { image: `/images/${slug}-top.jpg`, alt: `${name} from directly above` },
+      { image: `/images/${slug}-zip.jpg`, alt: `Close-up of the metal zip and stitching on the ${name}` },
+    ],
+    short: 'A boxy leather zip bag for your travel kit, grooming things or chargers.',
+    description:
+      'A compact leather bag for the small things that get lost in a bigger one: shaving kit, toiletries, chargers or cables. The zip runs the full length of the top, so it opens wide, and the leather strap on the end makes it easy to carry or hang. The leather has a pull-up finish, so each bag has its own light and dark marks and no two look exactly the same.',
+    details: ['100% real leather', 'Full-length metal zip', 'Stitched leather strap', 'Made by hand'],
+    colour,
+  }
+}
+
 export const products = [
+  dapperBag({ colour: 'Brown', sku: 'LW-017', swatch: '#6B3F24', featured: true }),
+  dapperBag({ colour: 'Black', sku: 'LW-018', swatch: '#262626' }),
+  dapperBag({ colour: 'Tan', sku: 'LW-019', swatch: '#B07234' }),
+  dapperBag({ colour: 'Grey', sku: 'LW-020', swatch: '#5A5D61' }),
+  dapperBag({ colour: 'Red', sku: 'LW-021', swatch: '#8E2A3A' }),
   {
     id: 'dutch-wallet',
     sku: 'LW-001',
@@ -70,7 +106,7 @@ export const products = [
     category: 'bags',
     price: 9100,
     status: 'pre-order',
-    featured: true,
+    featured: false,
     engravable: false,
     image: '/images/everyday-messenger.jpg',
     alt: 'Brown leather messenger bag with two front buckle pockets resting on a stone wall',
