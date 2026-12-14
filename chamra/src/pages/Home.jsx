@@ -14,7 +14,7 @@ export default function Home() {
 
   return (
     <>
-      <Seo description="Wallets, card holders and bags made by hand from 100% real leather. Cash on delivery, Easypaisa or SadaPay, tracked delivery across Pakistan and 7-day returns." />
+      <Seo description="Wallets, card holders and bags made by hand from 100% real leather. Cash on delivery, Easypaisa or NayaPay, tracked delivery across Pakistan and 7-day returns." />
       <Hero />
 
       <section aria-labelledby="best-title" className="container-page pb-20">

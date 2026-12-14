@@ -7,7 +7,7 @@ import { useCart } from '../context/CartContext'
 import { cities, site } from '../config/site'
 import { getProduct } from '../data/products'
 import { formatDate, formatPrice } from '../utils/format'
-import { deliveryEstimate, linePrice } from '../utils/pricing'
+import { cartTotals, deliveryEstimate, linePrice } from '../utils/pricing'
 import { normalisePhone, rememberOrder } from '../utils/orders'
 import { placeOrder } from '../utils/api'
 import Img from '../components/ui/Img'
@@ -26,13 +26,14 @@ function validate(f) {
 }
 
 export default function Checkout() {
-  const { lines, totals, clearCart, ready } = useCart()
+  const { lines, clearCart, ready } = useCart()
   const navigate = useNavigate()
   const [form, setForm] = useState(empty)
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
   const [serverError, setServerError] = useState('')
   const formRef = useRef(null)
+  const totals = cartTotals(lines, form.payment)
 
   const set = (key) => (e) => {
     const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value
@@ -139,13 +140,16 @@ export default function Checkout() {
             <div className="space-y-3">
               {[
                 { value: 'cod', title: 'Cash on delivery', text: 'Pay the courier in cash when your parcel arrives.' },
-                { value: 'easypaisa', title: 'Easypaisa', text: 'Send the money from your app, then upload a screenshot.' },
-                { value: 'sadapay', title: 'SadaPay', text: 'Send the money from your app, then upload a screenshot.' },
+                { value: 'easypaisa', title: 'Easypaisa', online: true, text: 'Send the money from your app, then upload a screenshot.' },
+                { value: 'nayapay', title: 'NayaPay', online: true, text: 'Send the money from your app, then upload a screenshot.' },
               ].map((opt) => (
                 <label key={opt.value} className={`flex cursor-pointer gap-3 rounded-2xl border-[1.5px] bg-white p-4 ${form.payment === opt.value ? 'border-forest' : 'border-line'}`}>
                   <input type="radio" name="payment" value={opt.value} checked={form.payment === opt.value} onChange={set('payment')} className="mt-1 size-4 accent-forest" />
                   <span>
-                    <span className="block font-semibold">{opt.title}</span>
+                    <span className="flex flex-wrap items-center gap-2 font-semibold">
+                      {opt.title}
+                      {opt.online && site.onlineDiscountPct > 0 && <span className="rounded-full bg-thread px-2.5 py-0.5 text-xs text-ink">{site.onlineDiscountPct}% off</span>}
+                    </span>
                     <span className="block text-sm text-stone">{opt.text}</span>
                   </span>
                 </label>

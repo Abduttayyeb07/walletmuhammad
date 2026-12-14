@@ -43,7 +43,7 @@ function Step({ number, title, children }) {
   )
 }
 
-// Shown on orders paid by Easypaisa or SadaPay: where to send the money, then the upload.
+// Shown on orders paid by Easypaisa or NayaPay: where to send the money, then the upload.
 export default function PaymentPanel({ order, onUpdate }) {
   const account = site.payments[order.paymentMethod]
   const [file, setFile] = useState(null)

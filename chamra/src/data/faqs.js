@@ -54,8 +54,8 @@ export const faqGroups = [
         a: 'Yes. Cash on delivery is available across Pakistan. We call or message you on WhatsApp to confirm your order before it ships.',
       },
       {
-        q: 'How do I pay with Easypaisa or SadaPay?',
-        a: 'Choose Easypaisa or SadaPay at checkout and place your order. We show you the account number and the exact amount. Send the money from your app, then upload a screenshot of the payment. Our team checks it and confirms your order.',
+        q: 'How do I pay with Easypaisa or NayaPay?',
+        a: `Choose Easypaisa or NayaPay at checkout and place your order. You get ${site.onlineDiscountPct}% off the products. We show you the account number and the exact amount. Send the money from your app, then upload a screenshot of the payment. Our team checks it and confirms your order.`,
       },
       {
         q: 'How do I track my order?',

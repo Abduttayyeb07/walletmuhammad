@@ -9,12 +9,14 @@ export function linePrice(line) {
   return (product.price + engraving) * line.qty
 }
 
-export function cartTotals(lines) {
+// Pass the payment method to include the online-payment discount.
+export function cartTotals(lines, paymentMethod = 'cod') {
   const subtotal = lines.reduce((sum, l) => sum + linePrice(l), 0)
   const itemCount = lines.reduce((sum, l) => sum + l.qty, 0)
   const freeDelivery = subtotal >= site.delivery.freeOver
   const delivery = subtotal === 0 || freeDelivery ? 0 : site.delivery.fee
-  return { subtotal, delivery, total: subtotal + delivery, itemCount, freeDelivery }
+  const discount = paymentMethod === 'cod' ? 0 : Math.round((subtotal * site.onlineDiscountPct) / 100)
+  return { subtotal, discount, delivery, total: subtotal - discount + delivery, itemCount, freeDelivery }
 }
 
 // Estimated delivery window in working days, from the slowest item in the order.

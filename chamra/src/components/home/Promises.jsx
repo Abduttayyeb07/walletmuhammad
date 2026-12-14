@@ -12,7 +12,7 @@ const promises = [
   {
     icon: 'truck',
     title: 'Pay your way, tracked delivery',
-    text: `Cash on delivery, Easypaisa or SadaPay. Delivery is ${formatPrice(site.delivery.fee)} anywhere in Pakistan and free over ${formatPrice(site.delivery.freeOver)}.`,
+    text: `Cash on delivery, or ${site.onlineDiscountPct}% off when you pay by Easypaisa or NayaPay. Delivery is ${formatPrice(site.delivery.fee)} anywhere in Pakistan and free over ${formatPrice(site.delivery.freeOver)}.`,
   },
   {
     icon: 'return',

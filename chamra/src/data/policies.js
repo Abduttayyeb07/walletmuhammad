@@ -14,7 +14,7 @@ export const policies = {
         `Pre-order items ship in ${d.preorderLead}. Engraved items take about ${site.engraving.extraDays} extra working days.`,
         'Couriers do not deliver on Sundays or public holidays.',
       ] },
-      { h: 'Order confirmation', p: ['Cash on delivery: we call or WhatsApp you to confirm your address. Orders we cannot confirm within 48 hours are cancelled.', 'Easypaisa or SadaPay: your order is confirmed once our team has checked that your payment arrived.'] },
+      { h: 'Order confirmation', p: ['Cash on delivery: we call or WhatsApp you to confirm your address. Orders we cannot confirm within 48 hours are cancelled.', 'Easypaisa or NayaPay: your order is confirmed once our team has checked that your payment arrived.'] },
       { h: 'Tracking', p: ['When the courier collects your parcel, we send you the courier tracking number on WhatsApp. You can also check your order on the Track order page.'] },
     ],
   },
@@ -33,7 +33,7 @@ export const policies = {
     title: 'Privacy policy',
     intro: 'We collect only what we need to deliver your order.',
     sections: [
-      { h: 'What we collect', p: ['Your name, mobile number, delivery address and, if you give it, your email. If you pay by Easypaisa or SadaPay, we also keep the payment screenshot you upload. We never ask for your PIN, OTP or card number.'] },
+      { h: 'What we collect', p: ['Your name, mobile number, delivery address and, if you give it, your email. If you pay by Easypaisa or NayaPay, we also keep the payment screenshot you upload. We never ask for your PIN, OTP or card number.'] },
       { h: 'How we use it', p: ['To confirm and deliver your order, check your payment, arrange returns and answer your questions. We share your name, phone and address only with our courier.'] },
       { h: 'Where it is stored', p: ['Orders and payment screenshots are stored in a secure online database (Supabase) that only our team can open. Your cart, and the order numbers you placed, are also saved in your own browser so you can come back to them.'] },
       { h: 'Marketing', p: ['We will not send you promotional messages unless you ask to join our WhatsApp broadcast list. You can leave it at any time.'] },
@@ -45,7 +45,8 @@ export const policies = {
     intro: 'The basics of buying from us.',
     sections: [
       { h: 'Payment', p: [
-        'You can pay cash on delivery, or send the total to our Easypaisa or SadaPay account and upload a screenshot of the payment.',
+        'You can pay cash on delivery, or send the total to our Easypaisa or NayaPay account and upload a screenshot of the payment.',
+        `Paying by Easypaisa or NayaPay takes ${site.onlineDiscountPct}% off the price of the products. The discount does not apply to delivery or to cash on delivery. If you return an item, we refund what you paid for it.`,
         'An order paid online is confirmed only after our team has checked that the money arrived. If we cannot find your payment, we tell you and you can send the screenshot again.',
         'Only send money to the account numbers shown on this website.',
       ] },

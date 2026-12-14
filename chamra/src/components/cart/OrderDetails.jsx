@@ -27,6 +27,7 @@ export default function OrderDetails({ order }) {
         </ul>
         <dl className="mt-4 space-y-1.5 border-t border-line pt-4 text-[0.9375rem]">
           <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatPrice(order.totals.subtotal)}</dd></div>
+          {order.totals.discount > 0 && <div className="flex justify-between"><dt>Online payment discount</dt><dd>-{formatPrice(order.totals.discount)}</dd></div>}
           <div className="flex justify-between"><dt>Delivery</dt><dd>{order.totals.delivery ? formatPrice(order.totals.delivery) : 'Free'}</dd></div>
           <div className="flex justify-between text-lg font-bold"><dt>Total</dt><dd>{formatPrice(order.totals.total)}</dd></div>
         </dl>

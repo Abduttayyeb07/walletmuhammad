@@ -1,4 +1,5 @@
 import { formatPrice } from '../../utils/format'
+import { site } from '../../config/site'
 
 export default function OrderSummary({ totals, children }) {
   return (
@@ -9,6 +10,12 @@ export default function OrderSummary({ totals, children }) {
           <dt>Subtotal ({totals.itemCount} {totals.itemCount === 1 ? 'item' : 'items'})</dt>
           <dd>{formatPrice(totals.subtotal)}</dd>
         </div>
+        {totals.discount > 0 && (
+          <div className="flex justify-between font-semibold text-forest">
+            <dt>Online payment discount ({site.onlineDiscountPct}%)</dt>
+            <dd>-{formatPrice(totals.discount)}</dd>
+          </div>
+        )}
         <div className="flex justify-between">
           <dt>Delivery</dt>
           <dd>{totals.delivery === 0 ? 'Free' : formatPrice(totals.delivery)}</dd>

@@ -1,5 +1,5 @@
 // Business settings in one place. Change values here and the whole site updates.
-// Delivery fee, free-delivery limit, engraving price and product prices are also checked
+// Delivery fee, free-delivery limit, online discount, engraving price and product prices are also checked
 // by the database: after changing them, open /admin and press "Update prices".
 
 export const site = {
@@ -25,8 +25,11 @@ export const site = {
   // accountTitle is the name the customer's app shows for the account; it's hidden while empty.
   payments: {
     easypaisa: { name: 'Easypaisa', number: '0331 2767450', accountTitle: '' },
-    sadapay: { name: 'SadaPay', number: '0330 6182197', accountTitle: '' },
+    nayapay: { name: 'NayaPay', number: '0330 6182197', accountTitle: '' },
   },
+
+  // Percentage off the products (not delivery) when paying online instead of on delivery.
+  onlineDiscountPct: 5,
 
   // Supabase project for orders. This key is meant to be public: it can only place an
   // order, look one up by order number + phone, and upload a payment screenshot.

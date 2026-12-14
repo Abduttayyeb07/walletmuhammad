@@ -6,6 +6,7 @@ import Icon from '../ui/Icon'
 import { useCart } from '../../context/CartContext'
 import { getProduct } from '../../data/products'
 import { formatPrice } from '../../utils/format'
+import { site } from '../../config/site'
 
 export default function CartDrawer() {
   const { lines, totals, drawerOpen, closeDrawer, lastAdded } = useCart()
@@ -74,7 +75,7 @@ export default function CartDrawer() {
                 <span>Subtotal</span>
                 <span>{formatPrice(totals.subtotal)}</span>
               </div>
-              <p className="mt-1 text-sm text-stone">Delivery is calculated at checkout. Pay by cash, Easypaisa or SadaPay.</p>
+              <p className="mt-1 text-sm text-stone">Delivery is calculated at checkout. {site.onlineDiscountPct}% off when you pay by Easypaisa or NayaPay.</p>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 {/* Close explicitly: if you're already on this page, the route doesn't change. */}
                 <Link to="/cart" onClick={closeDrawer} className="btn btn-outline">View cart</Link>

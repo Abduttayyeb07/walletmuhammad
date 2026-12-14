@@ -78,6 +78,7 @@ function OrderCard({ order, onSave }) {
       <p className="mt-1 font-semibold text-hide">
         {formatPrice(order.total)}, {account ? account.name : 'cash on delivery'}. {paymentLabels[order.payment_status]}. {orderLabels[order.order_status]}.
       </p>
+      {order.discount > 0 && <p className="text-sm text-stone">Includes {formatPrice(order.discount)} online payment discount.</p>}
 
       <ul className="mt-3 text-sm">
         {order.items.map((i) => <li key={`${i.productId}-${i.engraving}`}>{i.qty} × {i.name} ({i.sku}){i.engraving && `, engrave “${i.engraving}”`}</li>)}
@@ -161,7 +162,7 @@ export default function Admin() {
     const rows = products.map(({ id, sku, name, image, price, status, engravable }) => ({ id, sku, name, image, price, status, engravable }))
     const saved = await db.from('store_products').upsert(rows).select('id')
     const fees = await db.from('store_settings')
-      .upsert({ id: 1, delivery_fee: site.delivery.fee, free_over: site.delivery.freeOver, engraving_price: site.engraving.price }).select('id')
+      .upsert({ id: 1, delivery_fee: site.delivery.fee, free_over: site.delivery.freeOver, engraving_price: site.engraving.price, online_discount_pct: site.onlineDiscountPct }).select('id')
     const removed = await db.from('store_products').delete().not('id', 'in', `(${rows.map((r) => r.id).join(',')})`)
     setNotice(saved.error || fees.error || removed.error ? 'Prices weren’t updated. This account may not be an admin.' : `Prices updated for ${rows.length} products.`)
   }

@@ -1,6 +1,6 @@
 # Hide-N-Stitch: online leather goods store
 
-React storefront with 16 products, a cart, engraving, checkout (cash on delivery, Easypaisa or SadaPay), payment screenshots, order tracking, and a private admin page. Orders are stored in Supabase.
+React storefront with 16 products, a cart, engraving, checkout (cash on delivery, Easypaisa or NayaPay), payment screenshots, order tracking, and a private admin page. Orders are stored in Supabase.
 
 ## Run it
 
@@ -19,12 +19,12 @@ npm run build    # production build in dist/
 ## Orders and payments
 
 1. The customer places an order. The database works out the price itself and refuses an order whose total doesn't match.
-2. For Easypaisa or SadaPay, the order page shows the account number and exact amount, and the customer uploads a screenshot.
-3. The team signs in at `/admin`, checks in the Easypaisa/SadaPay app that the money arrived, and confirms or rejects the payment. The customer sees the result on their order page or Track order.
+2. For Easypaisa or NayaPay, the order page shows the account number and exact amount, and the customer uploads a screenshot.
+3. The team signs in at `/admin`, checks in the Easypaisa/NayaPay app that the money arrived, and confirms or rejects the payment. The customer sees the result on their order page or Track order.
 
 **Admin login:** in the Supabase dashboard, open the `chamra-store` project, go to Authentication > Users > Add user, and create a user with an email listed in `private.admin_emails` (currently `hideandstitch259@gmail.com`). To allow another email, run `insert into private.admin_emails values ('name@example.com');` (lowercase) in the SQL editor, then add that user.
 
-**After changing a price, stock status, delivery fee or product:** deploy the site, then open `/admin` and press **Update prices**. Until then the database refuses orders at the new price.
+**After changing a price, stock status, delivery fee, online discount or product:** deploy the site, then open `/admin` and press **Update prices**. Until then the database refuses orders at the new price.
 
 Contact details, account numbers and fees are in `src/config/site.js`. The database setup is in `supabase/migrations/`.
 
@@ -64,7 +64,7 @@ Add an entry to `src/data/products.js`, put the original photo in `images-src/` 
 |---|---|
 | 10+ listings with images, price, availability, FAQs | `/shop`, `/product/:id` (16 products) |
 | Working conversion path | Add to cart, then cart drawer, `/checkout`, `/order/:id`, `/track` |
-| Payment, no card data | COD, or Easypaisa/SadaPay transfer with a screenshot checked by the team; no card fields |
+| Payment, no card data | COD, or Easypaisa/NayaPay transfer with a screenshot checked by the team; no card fields |
 | Contact, delivery, returns, cancellation terms | `/contact`, `/policies/*`, footer |
 | SEO | Per-page `<title>` and meta description, headings, alt text on every image |
 | Honest claims, responsible assets | Terms of sale, image credits on the About page |
