@@ -3,7 +3,6 @@ const page = (id) => `https://unsplash.com/photos/${id}`
 const img = (id) => `https://images.unsplash.com/photo-${id}`
 
 export const imageCredits = [
-  { file: 'dutch-wallet.jpg', used: 'Dutch Wallet', source: img('1627123424574-724758594e93') },
   { file: 'slim-card-holder.jpg', used: 'Slim Card Holder', source: page('em37kS8WJJQ') },
   { file: 'classic-bifold.jpg', used: 'Classic Bifold', source: img('1606503825008-909a67e63c3d') },
   { file: 'everyday-messenger.jpg', used: 'Everyday Messenger Bag', source: page('pFLNV4gkXsc') },

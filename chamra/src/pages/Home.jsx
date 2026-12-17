@@ -20,7 +20,7 @@ export default function Home() {
       <section aria-labelledby="best-title" className="container-page pb-20">
         <div className="flex items-end justify-between gap-4">
           <h2 id="best-title" className="text-3xl font-bold tracking-tight">Our picks to start with</h2>
-          <Link to="/shop" className="font-semibold text-forest underline underline-offset-4">See all {products.length}</Link>
+          <Link to="/shop" className="shrink-0 font-semibold text-forest underline underline-offset-4">See all {products.length}</Link>
         </div>
         <div className="mt-6">
           <ProductGrid products={featured} />

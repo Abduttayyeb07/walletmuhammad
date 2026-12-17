@@ -21,7 +21,8 @@ const FULL = [480, 800, 1200]
 const CROP = { 'key-fob': 'north', 'long-zip-wallet': 'east', 'gift-set': 'centre' }
 
 // Photos only ever shown as squares, so they don't need the original-shape set.
-const SQUARE_ONLY = /^dapper-bag-/
+// (The dark brown Dutch Wallet is also the homepage photo, so it needs both sets.)
+const SQUARE_ONLY = /^(dapper-bag-|dutch-wallet-(?!dark-brown$))/
 
 fs.rmSync(OUT, { recursive: true, force: true })
 fs.mkdirSync(OUT, { recursive: true })

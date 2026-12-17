@@ -50,6 +50,12 @@ export default function Contact() {
                 <a className="text-forest underline underline-offset-4" href={site.social.instagram} target="_blank" rel="noreferrer">{site.social.instagramHandle}</a>
               </dd>
             </div>
+            <div>
+              <dt className="font-semibold">Facebook</dt>
+              <dd>
+                <a className="text-forest underline underline-offset-4" href={site.social.facebook} target="_blank" rel="noreferrer">{site.social.facebookHandle}</a>
+              </dd>
+            </div>
           </dl>
         </div>
 

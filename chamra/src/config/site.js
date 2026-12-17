@@ -19,6 +19,10 @@ export const site = {
   social: {
     instagram: 'https://www.instagram.com/hide_n_stitch',
     instagramHandle: '@hide_n_stitch',
+    // Opens a Facebook search until we have the page's exact address. Replace it with
+    // https://www.facebook.com/your.page when you know it.
+    facebook: 'https://www.facebook.com/search/top?q=Hide%20n%20Stitch',
+    facebookHandle: 'Hide n Stitch',
   },
 
   // Accounts customers send money to. Double-check every digit before changing these.

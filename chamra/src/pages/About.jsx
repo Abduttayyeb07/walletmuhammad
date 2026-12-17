@@ -60,7 +60,7 @@ export default function About() {
       <section id="image-credits" aria-labelledby="credits-title" className="container-page mt-20 scroll-mt-24">
         <h2 id="credits-title" className="text-2xl font-bold">Image credits</h2>
         <p className="mt-2 max-w-2xl text-stone">
-          The Dapper Bag photos are our own. The other photos are from <a href="https://unsplash.com" className="underline underline-offset-4" target="_blank" rel="noreferrer">Unsplash</a> and used under the{' '}
+          The Dutch Wallet and Dapper Bag photos are our own. The other photos are from <a href="https://unsplash.com" className="underline underline-offset-4" target="_blank" rel="noreferrer">Unsplash</a> and used under the{' '}
           <a href="https://unsplash.com/license" className="underline underline-offset-4" target="_blank" rel="noreferrer">Unsplash License</a>. Some are cropped.
         </p>
         <ul className="mt-5 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">

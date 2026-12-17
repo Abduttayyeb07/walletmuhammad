@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router'
 import AnnouncementBar from './AnnouncementBar'
 import Header from './Header'
 import Footer from './Footer'
+import WhatsAppButton from './WhatsAppButton'
 import CartDrawer from '../cart/CartDrawer'
 
 export default function Layout() {
@@ -27,6 +28,7 @@ export default function Layout() {
         </Suspense>
       </main>
       <Footer />
+      <WhatsAppButton />
       <CartDrawer />
     </div>
   )

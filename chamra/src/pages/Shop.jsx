@@ -4,8 +4,11 @@ import PageHeader from '../components/ui/PageHeader'
 import ProductGrid from '../components/product/ProductGrid'
 import { categories, getCategory, products } from '../data/products'
 
+// If one colour is featured, its other colours count as featured too, so they stay together.
+const isFeatured = (p) => p.featured || (p.group && products.some((o) => o.group === p.group && o.featured))
+
 const sorts = {
-  featured: { label: 'Featured', fn: (a, b) => Number(b.featured) - Number(a.featured) },
+  featured: { label: 'Featured', fn: (a, b) => Number(Boolean(isFeatured(b))) - Number(Boolean(isFeatured(a))) },
   'price-asc': { label: 'Price, low to high', fn: (a, b) => a.price - b.price },
   'price-desc': { label: 'Price, high to low', fn: (a, b) => b.price - a.price },
   name: { label: 'Name, A to Z', fn: (a, b) => a.name.localeCompare(b.name) },

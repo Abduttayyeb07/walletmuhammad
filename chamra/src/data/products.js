@@ -2,7 +2,7 @@
 // and press "Update prices" so the database accepts orders at the new price.
 
 export const categories = [
-  { slug: 'wallets', name: 'Wallets', blurb: 'Bifolds and zip wallets for cash and cards.', image: '/images/dutch-wallet.jpg' },
+  { slug: 'wallets', name: 'Wallets', blurb: 'Flap wallets, bifolds and zip wallets for cash and cards.', image: '/images/dutch-wallet-dark-brown.jpg' },
   { slug: 'card-holders', name: 'Card holders', blurb: 'Slim enough for a front pocket.', image: '/images/slim-card-holder.jpg' },
   { slug: 'bags', name: 'Bags', blurb: 'Everyday bags built to last years.', image: '/images/everyday-messenger.jpg' },
   { slug: 'accessories', name: 'Accessories', blurb: 'Belts, key fobs, journal covers and gifts.', image: '/images/journal-cover.jpg' },
@@ -39,30 +39,47 @@ const dapperBag = ({ colour, sku, swatch, featured = false }) => {
   }
 }
 
+// The Dutch Wallet also comes in five colours. Dark Brown keeps the original id so older
+// links and saved carts still work.
+const dutchWallet = ({ colour, sku, swatch, id, featured = false }) => {
+  const slug = `dutch-wallet-${colour.toLowerCase().replace(' ', '-')}`
+  const name = `${colour} Dutch Wallet`
+  return {
+    id: id || slug,
+    sku,
+    name,
+    category: 'wallets',
+    group: 'dutch-wallet',
+    swatch,
+    price: 4100,
+    status: 'in-stock',
+    featured,
+    engravable: true,
+    image: `/images/${slug}.jpg`,
+    alt: `${name} held open in a hand, showing the flap, the card pocket and the strap that holds it shut`,
+    gallery: [
+      { image: `/images/${slug}-palm.jpg`, alt: `${name} closed, resting on an open palm` },
+      { image: `/images/${slug}-side.jpg`, alt: `${name} held sideways, showing how slim it is and the light hand stitching` },
+    ],
+    short: 'A slim flap wallet that tucks shut under a leather strap.',
+    description:
+      'The Dutch Wallet is the one we started with. A long flap folds over the pocket and tucks under a leather strap, so it stays shut without buttons or zips. The edges are stitched by hand in light thread that stands out against the leather, and it is slim enough for a front pocket.',
+    details: ['100% real leather', 'Flap and strap closure, no metal parts', 'Stitched by hand in contrast thread', 'Fits in one hand'],
+    colour,
+  }
+}
+
 export const products = [
   dapperBag({ colour: 'Brown', sku: 'LW-017', swatch: '#6B3F24', featured: true }),
   dapperBag({ colour: 'Black', sku: 'LW-018', swatch: '#262626' }),
   dapperBag({ colour: 'Tan', sku: 'LW-019', swatch: '#B07234' }),
   dapperBag({ colour: 'Grey', sku: 'LW-020', swatch: '#5A5D61' }),
   dapperBag({ colour: 'Red', sku: 'LW-021', swatch: '#8E2A3A' }),
-  {
-    id: 'dutch-wallet',
-    sku: 'LW-001',
-    name: 'Dutch Wallet',
-    category: 'wallets',
-    price: 4100,
-    status: 'in-stock',
-    featured: true,
-    engravable: true,
-    image: '/images/dutch-wallet.jpg',
-    alt: 'Brown Dutch Wallet, a compact leather bifold, shown half open',
-    short: 'Our compact bifold. Six card slots and a full-length note pocket.',
-    description:
-      'The Dutch Wallet is the one we built the brand around. It folds small enough for a front pocket but still takes notes without folding them twice. The leather is full-grain cowhide that darkens and softens with use, and every edge is burnished and stitched with waxed thread.',
-    details: ['Full-grain cowhide leather', '6 card slots, 1 note pocket', 'Hand-burnished edges', 'Waxed polyester stitching'],
-    size: '11.5 × 9 cm closed',
-    colour: 'Tan brown',
-  },
+  dutchWallet({ colour: 'Dark Brown', sku: 'LW-001', swatch: '#4A2A17', id: 'dutch-wallet', featured: true }),
+  dutchWallet({ colour: 'Black', sku: 'LW-022', swatch: '#262626' }),
+  dutchWallet({ colour: 'Burgundy', sku: 'LW-023', swatch: '#5E1230' }),
+  dutchWallet({ colour: 'Olive Green', sku: 'LW-024', swatch: '#4C5A24' }),
+  dutchWallet({ colour: 'Grey', sku: 'LW-025', swatch: '#5A5D61' }),
   {
     id: 'slim-card-holder',
     sku: 'LW-002',

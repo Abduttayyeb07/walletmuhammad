@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import Logo from '../ui/Logo'
+import BrandIcon from '../ui/BrandIcon'
 import { site } from '../../config/site'
 import { categories } from '../../data/products'
 
@@ -35,8 +36,9 @@ export default function Footer() {
           <p className="mt-4 font-serif text-[1.0625rem] leading-relaxed text-paper/80">
             Wallets, card holders and bags in 100% real leather, made by hand and delivered across Pakistan.
           </p>
-          <ul className="mt-5 flex gap-4 text-sm font-medium">
-            <li><a className="underline-offset-4 hover:underline" href={site.social.instagram} target="_blank" rel="noreferrer">Instagram {site.social.instagramHandle}</a></li>
+          <ul className="mt-5 space-y-3 text-sm font-medium">
+            <li><a className="inline-flex items-center gap-2.5 underline-offset-4 hover:underline" href={site.social.instagram} target="_blank" rel="noreferrer"><BrandIcon name="instagram" /> {site.social.instagramHandle}<span className="sr-only"> on Instagram</span></a></li>
+            <li><a className="inline-flex items-center gap-2.5 underline-offset-4 hover:underline" href={site.social.facebook} target="_blank" rel="noreferrer"><BrandIcon name="facebook" /> {site.social.facebookHandle}<span className="sr-only"> on Facebook</span></a></li>
           </ul>
         </div>
 
@@ -60,7 +62,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-paper/15">
-        <div className="container-page flex flex-col gap-3 py-5 text-sm text-paper/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page flex flex-col gap-3 py-5 pb-24 text-sm sm:pb-24 lg:pb-5 lg:pr-24 text-paper/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {site.legalName.replace(/\.$/, '')}. All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
             {legal.map((l) => (
