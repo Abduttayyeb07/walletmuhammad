@@ -24,12 +24,14 @@ npm run build    # production build in dist/
 
 **Admin login:** in the Supabase dashboard, open the `chamra-store` project, go to Authentication > Users > Add user, and create a user with an email listed in `private.admin_emails` (currently `hideandstitch259@gmail.com`). To allow another email, run `insert into private.admin_emails values ('name@example.com');` (lowercase) in the SQL editor, then add that user.
 
-**Confirmation emails:** when an order is confirmed in `/admin`, the `send-order-email` Supabase function emails the customer from the store's Gmail. To set it up:
+**Confirmation emails:** when an order is confirmed in `/admin`, the `send-order-email` Supabase function passes the email to a small Google script in the store's own account, which sends it from the store's Gmail (up to 100 a day, free). To set it up:
 
-1. Turn on 2-Step Verification for the store's Google account, then create an app password at https://myaccount.google.com/apppasswords.
-2. In the Supabase dashboard, open Edge Functions > Secrets and add `GMAIL_USER` (the Gmail address) and `GMAIL_APP_PASSWORD` (the 16 letters).
+1. Signed in as the store's Gmail, open https://script.google.com, create a project and replace its code with `scripts/gmail-script.gs`. Save.
+2. Choose `testEmail` next to Run, press Run and allow the permissions. A test email should arrive.
+3. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Copy the web app URL (it ends in `/exec`).
+4. In the Supabase dashboard, open Edge Functions > Secrets and add `GMAIL_SCRIPT_URL` with that URL.
 
-Never put the app password in this repo. The email's text and design are in `supabase/functions/send-order-email/email.js`.
+Keep the URL private and out of this repo: anyone who has it can send email as the store. The email's text and design are in `supabase/functions/send-order-email/email.js`.
 
 **After changing a price, stock status, delivery fee, online discount or product:** deploy the site, then open `/admin` and press **Update prices**. Until then the database refuses orders at the new price.
 
