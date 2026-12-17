@@ -15,8 +15,8 @@ const paymentLabels = { cod: 'Cash on delivery', awaiting: 'Waiting for payment'
 const orderLabels = { placed: 'Placed', confirmed: 'Confirmed', dispatched: 'Handed to courier', delivered: 'Delivered', cancelled: 'Cancelled' }
 
 const emailProblems = {
-  NOT_SET_UP: 'Email isn’t set up yet: add the GMAIL_SCRIPT_URL secret in Supabase (see the README).',
-  BAD_SCRIPT_URL: 'The GMAIL_SCRIPT_URL secret isn’t right. It should start with https://script.google.com/macros/s/ and end with /exec.',
+  NOT_SET_UP: 'Email isn’t set up yet: save the Google script’s address in Supabase (see the README).',
+  BAD_SCRIPT_URL: 'The saved Google script address isn’t right. It should start with https://script.google.com/macros/s/ and end with /exec.',
   SCRIPT_ACCESS: 'Google blocked the email script. Deploy it again with access set to “Anyone”.',
   NO_EMAIL: 'This customer’s email address isn’t valid. Tell them on WhatsApp instead.',
   SIGN_IN: 'Your sign-in has expired. Sign out and sign in again.',

@@ -1,9 +1,8 @@
 // Emails a customer that their order is confirmed. Called by the admin page.
 //
-// Needs one secret (Supabase dashboard > Edge Functions > Secrets):
-//   GMAIL_SCRIPT_URL   the web app address of scripts/gmail-script.gs, which runs in the
-//                      store's Google account and sends the email. Keep it private: anyone
-//                      who has it can send email as the store.
+// The email itself is sent by scripts/gmail-script.gs, which runs in the store's Google
+// account. Its web address is kept in Supabase Vault (see migration 0005). Keep it private:
+// anyone who has it can send email as the store.
 //
 // Deployed with verify_jwt off because it checks the caller itself: it reads the order
 // with the caller's own login, and the database only shows orders to admins.
@@ -35,7 +34,7 @@ Deno.serve(async (req: Request) => {
   if (!['confirmed', 'dispatched', 'delivered'].includes(order.order_status)) return reply(409, { error: 'NOT_CONFIRMED' })
   if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(order.email)) return reply(422, { error: 'NO_EMAIL' })
 
-  const scriptUrl = Deno.env.get('GMAIL_SCRIPT_URL')?.trim()
+  const { data: scriptUrl } = await db.rpc('email_script_url')
   if (!scriptUrl) return reply(503, { error: 'NOT_SET_UP' })
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(scriptUrl)) return reply(503, { error: 'BAD_SCRIPT_URL' })
 

@@ -29,7 +29,7 @@ npm run build    # production build in dist/
 1. Signed in as the store's Gmail, open https://script.google.com, create a project and replace its code with `scripts/gmail-script.gs`. Save.
 2. Choose `testEmail` next to Run, press Run and allow the permissions. A test email should arrive.
 3. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Copy the web app URL (it ends in `/exec`).
-4. In the Supabase dashboard, open Edge Functions > Secrets and add `GMAIL_SCRIPT_URL` with that URL.
+4. Save the URL in Supabase Vault with the SQL shown in `supabase/migrations/0005_email_script_url.sql`.
 
 Keep the URL private and out of this repo: anyone who has it can send email as the store. The email's text and design are in `supabase/functions/send-order-email/email.js`.
 
